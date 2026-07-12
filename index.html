@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ledger — SAT Elite Track to November</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bluebook:#2B3A67; --bluebook-deep:#141C33; --bluebook-mid:#3B4C7E;
+    --paper:#F3EFE0; --paper-dim:#EAE4CF; --paper-line: rgba(43,58,103,0.14);
+    --ink:#20232B; --ink-soft:#4A4E58;
+    --redpen:#B23A2E; --gold:#B8935A; --gold-soft: rgba(184,147,90,0.14);
+    --green:#3C6E47; --green-soft:#E4EEE3; --red-soft:#F4E1DE;
+    --teal:#1F6E6E; --teal-soft:#DDEDEA; --purple:#5B4B8A; --purple-soft:#E7E2F2;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bluebook-deep);
+    background-image: radial-gradient(circle at 12% 8%, rgba(255,255,255,0.05), transparent 42%),
+      radial-gradient(circle at 88% 92%, rgba(255,255,255,0.04), transparent 42%),
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.012) 0 2px, transparent 2px 4px);
+    color: var(--ink); font-family: 'Source Sans 3', sans-serif; min-height:100vh; padding: 32px 20px 80px;
+  }
+  #app{ max-width: 1000px; margin:0 auto; }
+  .display{ font-family:'Fraunces', serif; }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.02em; }
+  .masthead{ display:flex; justify-content:space-between; align-items:flex-end; color: var(--paper); padding: 6px 6px 20px; border-bottom: 1px solid rgba(243,239,224,0.18); margin-bottom: 14px; gap: 20px; flex-wrap:wrap; }
+  .masthead .eyebrow{ font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color: var(--gold); margin-bottom:8px; }
+  .masthead h1{ font-size: 34px; font-weight:600; margin:0; line-height:1.05; color: var(--paper); }
+  .masthead .sub{ font-size:14px; color: rgba(243,239,224,0.6); margin-top:6px; max-width:460px; }
+  .masthead .target{ text-align:right; }
+  .target .num{ font-family:'Fraunces', serif; font-size:40px; font-weight:600; color: var(--gold); line-height:1; }
+  .target .lbl{ font-size:11px; letter-spacing:0.1em; text-transform:uppercase; color: rgba(243,239,224,0.55); margin-top:4px;}
+  .keydates{ display:flex; gap:14px; flex-wrap:wrap; margin: 14px 0 18px; }
+  .keydate{ background: rgba(243,239,224,0.06); border:1px solid rgba(243,239,224,0.16); border-radius:8px; padding:10px 14px; font-size:12px; color: rgba(243,239,224,0.75); }
+  .keydate b{ color: var(--gold); display:block; font-family:'IBM Plex Mono',monospace; font-size:13px; margin-bottom:2px; }
+  .navtabs{ display:flex; gap:6px; margin-bottom:22px; flex-wrap:wrap; }
+  .navtab{ font-family:'IBM Plex Mono',monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color: rgba(243,239,224,0.55); background: rgba(243,239,224,0.05); border:1px solid rgba(243,239,224,0.14); padding:9px 16px; border-radius:20px; cursor:pointer; transition: all 0.15s ease; }
+  .navtab:hover{ color: var(--paper); background: rgba(243,239,224,0.1); }
+  .navtab.active{ background: var(--gold); color: var(--bluebook-deep); border-color: var(--gold); font-weight:600; }
+  .dash{ display:grid; grid-template-columns: repeat(5,1fr); gap:1px; background: rgba(243,239,224,0.14); border-radius:10px; overflow:hidden; margin-bottom: 26px; border: 1px solid rgba(243,239,224,0.14); }
+  .dash-cell{ background: rgba(20,28,51,0.6); padding:15px 16px; }
+  .dash-cell .v{ font-family:'IBM Plex Mono',monospace; font-size:20px; color:var(--paper); font-weight:600;}
+  .dash-cell .k{ font-size:10px; letter-spacing:0.07em; text-transform:uppercase; color:rgba(243,239,224,0.5); margin-top:4px;}
+  .notice{ background: rgba(184,147,90,0.16); border:1px solid rgba(184,147,90,0.4); color: var(--paper); padding:14px 18px; border-radius:10px; font-size:12.5px; line-height:1.6; margin-bottom:20px; }
+  .notice b{ color: var(--gold); }
+  .cal-wrap{ background: var(--paper); border-radius: 14px; padding: 26px 26px 30px; box-shadow: 0 24px 70px rgba(0,0,0,0.4); position:relative; }
+  .cal-wrap::before{ content:''; position:absolute; left:0; top:14px; bottom:14px; width:6px; background: repeating-linear-gradient(180deg, var(--bluebook) 0 10px, transparent 10px 16px); border-radius: 0 4px 4px 0; opacity:0.5; }
+  .day-budget{ display:flex; gap:14px; flex-wrap:wrap; margin-bottom:20px; padding:14px 16px; background: var(--gold-soft); border:1px solid rgba(184,147,90,0.3); border-radius:8px; font-size:12px; color: var(--bluebook-deep); }
+  .day-budget b{ color: var(--redpen); }
+  .month-block{ margin-bottom: 22px; }
+  .month-title{ font-family:'Fraunces', serif; font-size:20px; font-weight:600; color:var(--bluebook); margin: 0 0 10px 2px; display:flex; align-items:baseline; gap:10px; }
+  .month-title .count{ font-family:'IBM Plex Mono',monospace; font-size:11px; color: var(--ink-soft); font-weight:400;}
+  .week-row{ display:grid; grid-template-columns: repeat(7, 1fr); gap:8px; margin-bottom:8px; }
+  .dow{ font-size:10px; text-align:center; letter-spacing:0.08em; text-transform:uppercase; color: var(--ink-soft); padding-bottom:2px;}
+  .day-cell{ position:relative; border-radius:8px; padding:10px 8px 8px; min-height:66px; background: rgba(255,255,255,0.55); border:1px solid var(--paper-line); cursor:pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; display:flex; flex-direction:column; justify-content:space-between; }
+  .day-cell:hover{ transform: translateY(-2px); box-shadow: 0 8px 16px rgba(43,58,103,0.2); }
+  .day-cell.rest{ background:transparent; border-style:dashed; cursor:default; opacity:0.4; }
+  .day-cell.rest:hover{ transform:none; box-shadow:none; }
+  .day-cell.today{ outline: 2px solid var(--gold); outline-offset:1px; }
+  .day-cell.testday{ background: var(--purple-soft); border-color: var(--purple); }
+  .day-cell .dnum{ font-family:'IBM Plex Mono',monospace; font-size:13px; font-weight:600; color:var(--ink); }
+  .day-cell .dtype{ font-size:9px; letter-spacing:0.04em; text-transform:uppercase; color: var(--bluebook-mid); font-weight:600; margin-top:4px; line-height:1.3;}
+  .day-cell .mchip{ font-size:8.5px; color: var(--teal); font-weight:700; margin-top:2px;}
+  .day-cell .badge{ position:absolute; top:8px; right:8px; min-width:20px; height:20px; padding:0 4px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; font-family:'IBM Plex Mono',monospace; }
+  .badge.done{ background: var(--green-soft); color: var(--green); }
+  .legend{ display:flex; gap:16px; flex-wrap:wrap; margin-top:18px; padding-top:16px; border-top:1px solid var(--paper-line);}
+  .legend-item{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--ink-soft); }
+  .legend-dot{ width:9px; height:9px; border-radius:2px; background:var(--bluebook-mid);}
+  .legend-dot.math{ background: var(--teal); }
+  .legend-dot.test{ background: var(--purple); }
+  #view-day{ display:none; }
+  .booklet{ background: var(--paper); border-radius:14px; padding: 0; box-shadow: 0 24px 70px rgba(0,0,0,0.4); overflow:hidden; position:relative; }
+  .booklet::before{ content:''; position:absolute; left:0; top:0; bottom:0; width:6px; background: repeating-linear-gradient(180deg, var(--bluebook) 0 10px, transparent 10px 16px); opacity:0.5; z-index:2; }
+  .booklet-head{ background: linear-gradient(135deg, var(--bluebook), var(--bluebook-deep)); color: var(--paper); padding: 20px 30px 20px 34px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .booklet-head .btitle{ font-family:'Fraunces',serif; font-size:20px; font-weight:600; }
+  .booklet-head .btype{ font-family:'IBM Plex Mono',monospace; font-size:11px; color: var(--gold); letter-spacing:0.06em; text-transform:uppercase; margin-top:2px;}
+  .back-btn{ background: rgba(243,239,224,0.12); color: var(--paper); border:1px solid rgba(243,239,224,0.3); padding:8px 14px; border-radius:20px; font-size:12px; cursor:pointer; font-family:'Source Sans 3'; }
+  .back-btn:hover{ background: rgba(243,239,224,0.22); }
+  .booklet-body{ padding: 30px 34px 40px; }
+  .section-label{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color: var(--bluebook); font-weight:600; margin: 32px 0 12px; display:flex; align-items:center; gap:8px; }
+  .section-label:first-of-type{ margin-top:0; }
+  .section-label::before{ content:''; width:14px; height:1px; background:var(--bluebook); }
+  .section-label.math{ color: var(--teal); }
+  .section-label.math::before{ background: var(--teal); }
+  .section-label.official{ color: var(--purple); }
+  .section-label.official::before{ background: var(--purple); }
+  .coach-box{ background: linear-gradient(135deg, var(--gold-soft), rgba(184,147,90,0.06)); border:1px solid rgba(184,147,90,0.35); border-left:4px solid var(--gold); border-radius: 0 8px 8px 0; padding:18px 20px; margin-bottom:22px; }
+  .coach-box .cb-title{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:0.1em; text-transform:uppercase; color: var(--gold); font-weight:700; margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+  .coach-box ul{ margin:0; padding-left:18px; }
+  .coach-box li{ font-size:13.5px; line-height:1.65; margin-bottom:5px; color: var(--bluebook-deep); }
+  .official-box{ background: linear-gradient(135deg, var(--purple-soft), rgba(91,75,138,0.05)); border:1px solid rgba(91,75,138,0.3); border-left:4px solid var(--purple); border-radius:0 8px 8px 0; padding:18px 20px; margin-bottom:16px; font-size:13.5px; line-height:1.7; color: var(--bluebook-deep); }
+  .official-box b{ color: var(--purple); }
+  .time-tag{ font-family:'IBM Plex Mono',monospace; font-size:10px; background: rgba(43,58,103,0.08); color:var(--bluebook-mid); padding:2px 8px; border-radius:10px; margin-left:8px; }
+  .unit{ border:1px solid var(--paper-line); border-radius:10px; margin-bottom:16px; overflow:hidden; background: rgba(255,255,255,0.3); }
+  .passage-card{ background: repeating-linear-gradient(var(--paper-dim), var(--paper-dim) 27px, var(--paper-line) 28px); padding: 20px 22px 16px; border-bottom:1px solid var(--paper-line); }
+  .passage-title{ font-family:'Fraunces',serif; font-weight:600; font-size:15px; margin-bottom:9px; color:var(--bluebook-deep);}
+  .passage-text{ font-size:15px; line-height:1.75; color: var(--ink); }
+  .passage-text::first-letter{ font-family:'Fraunces',serif; font-size:2.1em; font-weight:600; float:left; line-height:0.8; padding-right:5px; padding-top:4px; color: var(--bluebook); }
+  .passage-meta{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; color: var(--ink-soft); opacity:0.6; margin-top:8px; }
+  .qcard{ padding:16px 20px; }
+  .qcard.standalone{ border:1px solid var(--paper-line); border-radius:8px; margin-bottom:12px; background: rgba(255,255,255,0.45); }
+  .qcard.mathcard{ border-color: rgba(31,110,110,0.25); }
+  .qcard .skill-tag{ font-family:'IBM Plex Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.06em; color: var(--bluebook-mid); background: rgba(43,58,103,0.08); padding:2px 8px; border-radius:10px; display:inline-block; margin-bottom:8px; }
+  .mathcard .skill-tag{ color: var(--teal); background: rgba(31,110,110,0.1); }
+  .qcard .stem{ font-size:14.5px; font-weight:600; margin-bottom:10px; line-height:1.5; }
+  .opt{ display:flex; align-items:flex-start; gap:10px; padding:9px 10px; border-radius:6px; cursor:pointer; font-size:14px; line-height:1.45; border:1px solid transparent; margin-bottom:4px; }
+  .opt:hover{ background: rgba(43,58,103,0.05); }
+  .opt input{ margin-top:3px; }
+  .opt.correct{ background: var(--green-soft); border-color: var(--green); }
+  .opt.incorrect{ background: var(--red-soft); border-color: var(--redpen); }
+  .explain{ margin-top:10px; padding:10px 12px; background: rgba(184,147,90,0.1); border-left:3px solid var(--gold); font-size:13px; line-height:1.55; border-radius:0 6px 6px 0; display:none; }
+  .rhet-context{ font-size:13.5px; line-height:1.6; margin-bottom:8px; color: var(--ink-soft); background: var(--paper-dim); padding:10px 12px; border-radius:6px; white-space:pre-line;}
+  .write-box{ border:1px solid var(--paper-line); border-radius:8px; padding:18px 20px; background: rgba(255,255,255,0.45); }
+  .write-box .task{ font-size:14.5px; line-height:1.6; margin-bottom:12px; }
+  .write-box .rubric{ font-size:12px; color: var(--ink-soft); margin-bottom:14px; }
+  .write-box textarea{ width:100%; min-height:120px; border:1px solid var(--paper-line); border-radius:6px; padding:12px; font-family:'Source Sans 3'; font-size:14px; line-height:1.6; resize:vertical; background: var(--paper); }
+  .btn{ background: var(--bluebook); color: var(--paper); border:none; padding:10px 20px; border-radius:6px; font-size:13px; font-weight:600; cursor:pointer; font-family:'Source Sans 3'; letter-spacing:0.02em; }
+  .btn:hover{ background: var(--bluebook-mid); }
+  .btn:disabled{ opacity:0.5; cursor:default; }
+  .btn.ghost{ background: transparent; color: var(--bluebook); border:1px solid var(--bluebook); }
+  .btn.redpen{ background: var(--redpen); }
+  .btn.redpen:hover{ background: #C7473A; }
+  .btn.purplebtn{ background: var(--purple); }
+  .btn.purplebtn:hover{ background: #6C5A9E; }
+  .model-block{ margin-top:14px; padding:16px 18px; background: var(--paper-dim); border-radius:8px; border-left:4px solid var(--teal); display:none; }
+  .model-block .mb-title{ font-family:'IBM Plex Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color: var(--teal); font-weight:700; margin-bottom:8px; }
+  .model-block ul{ margin:6px 0; padding-left:18px; font-size:13.5px; line-height:1.6; }
+  .model-block .model-answer{ margin-top:10px; font-size:13.5px; font-style:italic; color: var(--bluebook-deep); padding:10px 12px; background:rgba(255,255,255,0.5); border-radius:6px; }
+  .score-stamp{ display:inline-flex; align-items:center; justify-content:center; width:60px; height:60px; border-radius:50%; border:3px solid var(--redpen); color: var(--redpen); font-family:'IBM Plex Mono',monospace; font-weight:700; font-size:13px; transform: rotate(-8deg); margin-left:10px; text-align:center; }
+  .score-stamp.math{ border-color: var(--teal); color: var(--teal); }
+  .reading-link{ display:flex; gap:12px; align-items:center; padding:14px 16px; background: rgba(184,147,90,0.08); border:1px solid rgba(184,147,90,0.35); border-radius:8px; margin-bottom:24px; }
+  .reading-link a{ color: var(--bluebook-deep); font-weight:600; text-decoration:none; border-bottom:1px solid var(--gold); }
+  .reading-link .rl-lbl{ font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--gold); font-weight:700; }
+  .grade-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:24px; padding-top:20px; border-top:1px dashed var(--paper-line); flex-wrap:wrap; gap:12px; }
+  .attempt-hist{ margin-top:10px; font-size:11.5px; color: var(--ink-soft); width:100%; }
+  .disclaimer{ text-align:center; color: rgba(243,239,224,0.45); font-size:11.5px; margin-top:26px; line-height:1.6; }
+  #view-playbook, #view-progress{ display:none; }
+  .pb-wrap, .prog-wrap{ background: var(--paper); border-radius:14px; padding: 32px 34px 40px; box-shadow: 0 24px 70px rgba(0,0,0,0.4); position:relative; }
+  .pb-wrap::before, .prog-wrap::before{ content:''; position:absolute; left:0; top:14px; bottom:14px; width:6px; background: repeating-linear-gradient(180deg, var(--bluebook) 0 10px, transparent 10px 16px); border-radius: 0 4px 4px 0; opacity:0.5; }
+  .pb-intro, .prog-intro{ font-size:14px; color: var(--ink-soft); line-height:1.7; margin-bottom:26px; max-width:640px; }
+  .pb-section{ border:1px solid var(--paper-line); border-radius:10px; margin-bottom:16px; overflow:hidden; }
+  .pb-head{ padding:16px 20px; background: rgba(43,58,103,0.05); cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .pb-head:hover{ background: rgba(43,58,103,0.09); }
+  .pb-head .pbt{ font-family:'Fraunces',serif; font-weight:600; font-size:17px; color: var(--bluebook-deep); }
+  .pb-head .pbs{ font-size:12.5px; color: var(--ink-soft); margin-top:2px; }
+  .pb-head .chevron{ font-size:18px; color: var(--bluebook); transition: transform 0.2s ease; flex-shrink:0; }
+  .pb-section.open .chevron{ transform: rotate(180deg); }
+  .pb-body{ display:none; padding: 4px 20px 22px; }
+  .pb-section.open .pb-body{ display:block; }
+  .pb-block-title{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.08em; color: var(--bluebook); font-weight:700; margin:16px 0 8px; }
+  .pb-block-title.trap{ color: var(--redpen); }
+  .pb-body ol, .pb-body ul{ margin:0; padding-left:20px; }
+  .pb-body li{ font-size:14px; line-height:1.7; margin-bottom:6px; color: var(--ink); }
+  .pb-example{ margin-top:10px; padding:14px 16px; background: var(--paper-dim); border-radius:6px; font-size:13.5px; line-height:1.65; }
+  .pb-example b{ color: var(--bluebook-deep); }
+  .prog-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:26px; }
+  .prog-stat{ background: var(--paper-dim); border-radius:8px; padding:14px 16px; }
+  .prog-stat .v{ font-family:'IBM Plex Mono',monospace; font-size:22px; font-weight:600; color: var(--bluebook-deep); }
+  .prog-stat .k{ font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color: var(--ink-soft); margin-top:3px;}
+  table.hist{ width:100%; border-collapse:collapse; font-size:13px; margin-bottom:30px; }
+  table.hist th{ text-align:left; font-family:'IBM Plex Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:0.06em; color: var(--ink-soft); padding:8px 10px; border-bottom:2px solid var(--paper-line); }
+  table.hist td{ padding:9px 10px; border-bottom:1px solid var(--paper-line); }
+  table.hist tr:hover{ background: rgba(43,58,103,0.04); }
+  .io-row{ display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap; align-items:center; }
+  .io-row input[type=file]{ font-size:12px; }
+  .empty-hist{ padding:40px 20px; text-align:center; color: var(--ink-soft); }
+  .fulltest-form{ display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-top:16px; }
+  .fulltest-form label{ display:flex; flex-direction:column; font-size:11px; color:var(--ink-soft); gap:4px; }
+  .fulltest-form input{ width:90px; padding:8px; border:1px solid var(--paper-line); border-radius:6px; font-family:'IBM Plex Mono',monospace; }
+  .prog-subtitle{ font-family:'Fraunces',serif; font-size:18px; font-weight:600; color: var(--bluebook-deep); margin:24px 0 12px; }
+  @media (max-width: 640px){
+    .week-row{ grid-template-columns: repeat(7,1fr); gap:5px; }
+    .day-cell{ min-height:54px; padding:7px 5px 6px;}
+    .day-cell .dtype{ display:none; } .day-cell .mchip{ display:none; }
+    .booklet-body{ padding:22px 18px 30px; }
+    .dash{ grid-template-columns: repeat(2,1fr); }
+    .pb-wrap, .prog-wrap{ padding:22px 16px 30px; }
+    .prog-stats{ grid-template-columns:repeat(2,1fr); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="masthead">
+    <div>
+      <div class="eyebrow">Elite Track · Now Through November</div>
+      <h1 class="display">Sparsh's Ledger</h1>
+      <div class="sub">2.5 hours a day: original practice, official Khan Academy assignments, weekly full-length tests, and a permanent score record.</div>
+    </div>
+    <div class="target"><div class="num">1550+</div><div class="lbl">Stretch Target</div></div>
+  </div>
+  <div class="keydates">
+    <div class="keydate"><b>Oct 3, 2026</b>Optional early SAT date</div>
+    <div class="keydate"><b>Nov 7, 2026</b>Primary target SAT date</div>
+    <div class="keydate"><b>~17 weeks</b>Of runway from today</div>
+  </div>
+
+  <div class="navtabs">
+    <div class="navtab active" id="tab-ledger" onclick="showCalendar()">The Ledger</div>
+    <div class="navtab" id="tab-playbook" onclick="showPlaybook()">Strategy Playbook</div>
+    <div class="navtab" id="tab-progress" onclick="showProgress()">Progress</div>
+  </div>
+
+  <div class="dash" id="dashStrip"></div>
+
+  <div id="view-calendar">
+    <div class="notice"><b>Honest framing:</b> going from a 1230 no-prep PSAT to 1550+ in this compressed window is a serious stretch — 1450–1500 is the more statistically likely strong outcome, with 1550+ possible given close-to-flawless execution. <b>Every day below is fully built</b> — no placeholders. Reading/grammar/rhetoric/math draw from a large rotating item bank (varies day to day, repeats with spacing for review); each day also assigns real Khan Academy Official SAT Practice questions, and Saturdays are full-length official Bluebook practice tests. That combination — not more AI-generated lookalikes — is what actually fills 2.5 hours with material worth the time.</div>
+    <div class="keydates" style="margin-bottom:20px;">
+      <div class="keydate"><b><a href="https://bluebook.collegeboard.org/" target="_blank" rel="noopener" style="color:var(--gold);">Bluebook \u2197</a></b>Official testing app</div>
+      <div class="keydate"><b><a href="https://satsuite.collegeboard.org/practice" target="_blank" rel="noopener" style="color:var(--gold);">CB Practice Hub \u2197</a></b>Bluebook, Question Bank &amp; more</div>
+      <div class="keydate"><b><a href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener" style="color:var(--gold);">Khan Academy \u2197</a></b>Official adaptive prep</div>
+      <div class="keydate"><b><a href="https://satsuite.collegeboard.org/practice/practice-tests/paper" target="_blank" rel="noopener" style="color:var(--gold);">Paper Tests \u2197</a></b>Printable backup</div>
+    </div>
+    <div class="cal-wrap" id="calWrap"></div>
+  </div>
+
+  <div id="view-day">
+    <div class="booklet">
+      <div class="booklet-head">
+        <div><div class="btitle" id="dayTitle">—</div><div class="btype" id="dayTypeLbl">—</div></div>
+        <button class="back-btn" onclick="showCalendar()">← Back to Ledger</button>
+      </div>
+      <div class="booklet-body" id="dayBody"></div>
+    </div>
+  </div>
+
+  <div id="view-playbook"><div class="pb-wrap" id="pbWrap"></div></div>
+  <div id="view-progress"><div class="prog-wrap" id="progWrap"></div></div>
+
+  <div class="disclaimer">
+    No program guarantees a specific score. Progress is saved in <b style="color:rgba(243,239,224,0.6)">this browser only</b> — no server, no login.
+    Use Export on the Progress tab to back it up or move it to another device.
+  </div>
+</div>
+
+<script>
+/* ================= Curriculum setup ================= */
+const START_DATE = '2026-07-13';
+const END_DATE   = '2026-11-06'; // day before primary target test (Nov 7)
+const TEST_DATES = { '2026-10-03':'Optional early SAT date', '2026-11-07':'Primary target SAT date' };
+
+const DAY_TYPES = {
+  reading:  { label: 'Reading — Craft & Structure / Information & Ideas', icon:'R' },
+  grammar:  { label: 'Standard English Conventions', icon:'G' },
+  rhetoric: { label: 'Expression of Ideas', icon:'X' },
+  mixed:    { label: 'Mixed Drill + Writing', icon:'M' },
+  mock:     { label: 'Official Full-Length Practice Test', icon:'F' }
+};
+const DOW_TYPE = ['rest','reading','grammar','reading','rhetoric','mixed','mock'];
+
+function pad(n){ return n < 10 ? '0'+n : ''+n; }
+function toISO(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function fromISO(s){ const [y,m,d]=s.split('-').map(Number); return new Date(y, m-1, d); }
+function todayISO(){ return toISO(new Date()); }
+
+function buildCurriculum(){
+  const days = []; let cur = fromISO(START_DATE); const end = fromISO(END_DATE);
+  let weekNum = 1, idx=0;
+  while(cur <= end){
+    const dow = cur.getDay(); const type = DOW_TYPE[dow];
+    if(dow === 1 && idx>0){ weekNum++; }
+    if(type !== 'rest'){ days.push({ date: toISO(cur), dow, type, week: weekNum }); idx++; }
+    else { days.push({ date: toISO(cur), dow, type:'rest', week: weekNum }); }
+    cur.setDate(cur.getDate()+1);
+  }
+  return days;
+}
+const CURRICULUM = buildCurriculum();
+const byDate = {}; CURRICULUM.forEach(d => byDate[d.date] = d);
+function difficultyForWeek(wk){
+  if(wk<=3) return 'foundation';
+  if(wk<=9) return 'advanced';
+  if(wk<=14) return 'elite';
+  return 'elite-timed';
+}
+
+const EXTERNAL_SOURCES = [
+  { name:'The Atlantic', url:'https://www.theatlantic.com' }, { name:'The Economist', url:'https://www.economist.com' },
+  { name:'Aeon', url:'https://aeon.co' }, { name:'Scientific American', url:'https://www.scientificamerican.com' },
+  { name:'Smithsonian Magazine', url:'https://www.smithsonianmag.com' }, { name:'The New Yorker', url:'https://www.newyorker.com' },
+  { name:'NPR', url:'https://www.npr.org' }, { name:'JSTOR Daily', url:'https://daily.jstor.org' },
+  { name:'Nautilus', url:'https://nautil.us' }, { name:'Foreign Affairs', url:'https://www.foreignaffairs.com' },
+  { name:'National Geographic', url:'https://www.nationalgeographic.com' }
+];
+
+/* ================= Deterministic seeded selection (same date = same picks, always) ================= */
+function hashStr(s){ let h=0; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+function seededShuffleIdx(n, seedStr){
+  let seed = hashStr(seedStr) || 1;
+  function rand(){ seed = (seed*1103515245+12345)>>>0; return seed/4294967296; }
+  const a = Array.from({length:n}, (_,i)=>i);
+  for(let i=a.length-1;i>0;i--){ const j = Math.floor(rand()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function pickFromPool(pool, seed, count){
+  const idxs = seededShuffleIdx(pool.length, seed).slice(0, Math.min(count, pool.length));
+  return idxs.map(i=>pool[i]);
+}
+function pickExternalSource(dateStr){ const idxs = seededShuffleIdx(EXTERNAL_SOURCES.length, dateStr+'src'); return EXTERNAL_SOURCES[idxs[0]]; }
+
+/* ================= Storage (localStorage) ================= */
+const LS_PREFIX = 'sparshLedger:';
+function lsGetAttempts(date){ try{ const raw = localStorage.getItem(LS_PREFIX+'attempts:'+date); return raw ? JSON.parse(raw) : []; } catch(e){ return []; } }
+function lsAddAttempt(date, attempt){ const arr = lsGetAttempts(date); arr.push(attempt); try{ localStorage.setItem(LS_PREFIX+'attempts:'+date, JSON.stringify(arr)); } catch(e){} }
+function lsGetWriting(date){ try{ const raw = localStorage.getItem(LS_PREFIX+'writing:'+date); return raw ? JSON.parse(raw) : null; } catch(e){ return null; } }
+function lsSetWriting(date, text){ try{ localStorage.setItem(LS_PREFIX+'writing:'+date, JSON.stringify({text, savedAt:new Date().toISOString()})); } catch(e){} }
+function lsAllAttemptDates(){ const out=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith(LS_PREFIX+'attempts:')) out.push(k.replace(LS_PREFIX+'attempts:','')); } return out; }
+function lsGetFullTests(){ try{ const raw = localStorage.getItem(LS_PREFIX+'fullTests'); return raw ? JSON.parse(raw) : []; } catch(e){ return []; } }
+function lsAddFullTest(entry){ const arr = lsGetFullTests(); arr.push(entry); try{ localStorage.setItem(LS_PREFIX+'fullTests', JSON.stringify(arr)); } catch(e){} }
+function exportProgress(){
+  const data = {};
+  for(let i=0;i<localStorage.length;i++){ const k = localStorage.key(i); if(k && k.startsWith(LS_PREFIX)) data[k] = localStorage.getItem(k); }
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'sparsh-ledger-progress-'+todayISO()+'.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+}
+function importProgress(file){
+  const reader = new FileReader();
+  reader.onload = function(e){
+    try{ const data = JSON.parse(e.target.result); Object.keys(data).forEach(k=>{ if(k.startsWith(LS_PREFIX)) localStorage.setItem(k, data[k]); }); alert('Progress imported.'); renderDashboard(); showProgress(); }
+    catch(err){ alert('Import failed — file may not be a valid export.'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ================= CONTENT POOLS (rotating item banks — see notice for how these combine with official practice) ================= */
+const READING_POOL = [
+  { passageTitle:"On Revision", passageText:"A novelist working through the 1930s kept two drafts of every chapter: one written quickly, for momentum, and one revised slowly, for precision. She claimed the first draft told her what she meant; the second taught her how to say it. Critics who later praised her \u201ceffortless\u201d prose rarely saw the discarded pages beneath it \u2014 sentences rebuilt not for elegance alone, but because an imprecise verb had let a reader misjudge a character's motive. For her, revision was not polish. It was where the actual thinking happened.", skill:"Central Ideas & Details", stem:"Which choice best states the main idea of the passage?", options:["A novelist's reputation for effortless prose was undeserved and misleading.","For this novelist, revision was where meaning was actually clarified, not merely a final polish.","Critics generally failed to appreciate this novelist's early drafts.","The novelist preferred speed over precision when writing fiction."], correctIndex:1, explanation:"The final sentence directly states revision 'was where the actual thinking happened' — matching B. A overclaims; C and D distort details." },
+  { passageTitle:"A Regional Voice", passageText:"Critics in the 1950s often described one Southern writer's dialogue as merely \u201cauthentic,\u201d a term meant as praise but which the writer herself found reductive. She argued that authenticity was the easy part \u2014 any careful listener could transcribe how people actually spoke. The harder task, she insisted, was arranging that speech so a reader unfamiliar with the region could hear its rhythm without being told to.", skill:"Words in Context", stem:"As used in the passage, \u201creductive\u201d most nearly means", options:["deeply insightful","oversimplifying","financially limiting","grammatically incorrect"], correctIndex:1, explanation:"'Reductive' means oversimplifying the real complexity of her craft; 'insightful' is nearly the opposite." },
+  { passageTitle:"Publishing Pressures", passageText:"Editors in the postwar period frequently urged writers to shorten manuscripts for paperback runs, arguing shorter novels sold better. One writer resisted this pressure in a 1948 letter, insisting a novel's length should be dictated by its structure, not projected sales. His publisher ultimately relented, and the unabridged edition was later cited by scholars as formally influential \u2014 evidence, his defenders argue, that the original instinct had been correct.", skill:"Command of Evidence", stem:"Which choice best supports the claim that the writer's resistance was later validated?", options:["Editors urged writers to shorten manuscripts.","The writer insisted length should be dictated by structure.","His publisher ultimately relented and released an unabridged edition.","The unabridged edition was later cited by scholars as formally influential."], correctIndex:3, explanation:"'Validated' needs a positive later outcome — only the scholarly citation shows that." },
+  { passageTitle:"An Unfinished Trilogy", passageText:"A writer's planned trilogy was never completed; only two volumes appeared before her death in 1962, and notes for the third survive only as fragments. Scholars disagree about whether the fragments indicate a clear direction or several competing ones \u2014 some argue she'd abandoned a darker ending for a redemptive one; others contend the fragments are too incomplete to support any confident reconstruction.", skill:"Inferences", stem:"Which choice is best supported by the passage?", options:["The writer intended a redemptive ending.","Scholars unanimously agree on the ending.","There is genuine scholarly disagreement about what the fragments reveal.","The first two volumes were not well received."], correctIndex:2, explanation:"The passage presents two competing scholarly views — matching only C." },
+  { passageTitle:"On Literary Influence", passageText:"It has become common to describe one mid-century poet as \u201cinfluenced by\u201d a more famous contemporary, a label the poet's biographers dispute. They note the two writers developed similar techniques independently and roughly simultaneously, corresponding by letter only after both had already published work exhibiting these features \u2014 evidence they use to argue \u201cparallel development\u201d better describes the relationship than \u201cinfluence.\u201d", skill:"Text Structure & Purpose", stem:"Why do the biographers emphasize the correspondence timeline?", options:["To prove the writers never communicated.","To argue one writer copied the other.","To support their 'parallel development' claim over 'influence.'","To show letter-writing was common then."], correctIndex:2, explanation:"The timeline directly supports the stated argument in the passage's final clause." },
+  { passageTitle:"Coral and Color", passageText:"Coral reefs owe their vivid color, and much of their food supply, to microscopic algae living inside coral tissue in a mutually beneficial arrangement. When water temperatures rise even slightly for extended periods, corals expel these algae in a stress response known as bleaching. A bleached coral is not immediately dead, but prolonged bleaching starves it of its primary energy source, and extended events often precede large-scale reef die-offs.", skill:"Central Ideas & Details", stem:"Which choice best states the main idea?", options:["Coral color comes exclusively from sunlight.","Bleaching permanently removes coral's shelter.","Bleaching disrupts a mutually beneficial relationship and can lead to death if prolonged.","Bleached corals recover immediately."], correctIndex:2, explanation:"Matches the symbiosis, mechanism, and consequence described." },
+  { passageTitle:"The Keystone Idea", passageText:"Ecologists use \u201ckeystone species\u201d to describe an organism whose influence on its ecosystem is disproportionate to its abundance. Sea otters are relatively few along many coastlines, yet their predation on urchins prevents kelp forests from being decimated. Remove the otter, and urchin populations can explode, stripping kelp beds bare within years.", skill:"Words in Context", stem:"As used in the passage, \u201cdisproportionate\u201d most nearly means", options:["equally distributed","out of proportion to its actual numbers","financially expensive","gradually increasing"], correctIndex:1, explanation:"Keystone species have outsized effect despite low numbers." },
+  { passageTitle:"Following the Field", passageText:"Researchers debated whether migratory birds rely on visual landmarks or magnetic sensing to navigate. A study fitted robins with coils that could alter their perceived magnetic field. Under altered conditions, robins consistently oriented incorrectly, even with familiar landmarks visible \u2014 among the clearest evidence yet that magnetic sensing plays a dominant role.", skill:"Command of Evidence", stem:"Which choice best evidences magnetic sensing's dominant role?", options:["Researchers debated the question for decades.","Robins were fitted with magnetic coils.","Robins oriented incorrectly despite visible landmarks when the field was altered.","The study didn't rule out visual cues entirely."], correctIndex:2, explanation:"The specific finding is the direct supporting evidence." },
+  { passageTitle:"Acting Early", passageText:"When a nonnative plant is discovered early, managers choose: eradicate immediately, or monitor and intervene later. A study found species unmanaged for three years were six times more expensive to control by year ten than those treated immediately. Despite this, budget-constrained agencies often still choose to monitor first, citing uncertainty about which arrivals become invasive.", skill:"Inferences", stem:"Which choice is best supported?", options:["Early eradication is always cheaper, no exceptions.","Agencies sometimes delay despite evidence delay raises costs.","Most species become invasive within three years.","Monitoring is illegal in most places."], correctIndex:1, explanation:"Matches the forced, supported inference; 'always' in A overclaims." },
+  { passageTitle:"A Case Beyond Ecology", passageText:"In 1994, regulators mandated a city reduce water diversions from Mono Lake after falling levels threatened brine shrimp millions of migratory birds depend on. The case is cited in environmental law courses not primarily for its ecology, but because the court's reasoning established that public trust duty over resources could override long-standing municipal water rights.", skill:"Text Structure & Purpose", stem:"Why mention the case is cited in law courses?", options:["To argue the ecological findings were disproven.","To emphasize legal significance beyond the ecological outcome.","To suggest law students study ecology extensively.","To criticize environmental law programs."], correctIndex:1, explanation:"The passage's own logic points to legal significance as the reason." },
+  { passageTitle:"A Useful Fiction", passageText:"Early atomic models pictured electrons orbiting a nucleus like planets — intuitive but misleading. Quantum mechanics showed electrons follow no fixed paths; their positions are described only by probability distributions called orbitals. The planetary analogy persists in textbooks chiefly because it's easy to visualize, not because it's accurate.", skill:"Central Ideas & Details", stem:"Which choice best states the main idea?", options:["The planetary model was proven correct.","Electrons follow fixed orbital paths.","The analogy persists despite being an inaccurate description.","Quantum mechanics has been rejected."], correctIndex:2, explanation:"Matches the passage's explicit final claim." },
+  { passageTitle:"Hot and Cold Reactions", passageText:"Chemists describe a reaction as exothermic when it releases energy, typically as heat. Combustion is a familiar example: surrounding air warms as the reaction proceeds. Endothermic reactions do the reverse — a cold pack feels cold because the reaction draws heat energy from your hand.", skill:"Words in Context", stem:"As used in the passage, \u201cproceeds\u201d most nearly means", options:["stops abruptly","moves forward or continues","travels somewhere","becomes illegal"], correctIndex:1, explanation:"'As the reaction proceeds' means continues over time." },
+  { passageTitle:"Dropping the Assumption", passageText:"Some assumed heavier objects fall faster, an intuition rooted in air resistance. Galileo is credited with testing this by dropping two masses and observing simultaneous landing. Modern vacuum-chamber experiments, with air resistance eliminated, consistently show a feather and hammer striking ground at the same instant, confirming gravitational acceleration is independent of mass.", skill:"Command of Evidence", stem:"Which choice best evidences mass-independence?", options:["Some believed heavier objects fall faster.","Air resistance affects everyday falling.","In vacuum chambers, a feather and hammer land together.","Galileo is credited with an early version of the test."], correctIndex:2, explanation:"The repeatable modern result is the direct confirming evidence." },
+  { passageTitle:"Rethinking 476", passageText:"Historians once treated Rome's 476 CE fall as an abrupt collapse. Modern scholarship favors a slower narrative: administrative and trade networks eroded over more than a century, with 476 a symbolic endpoint. Archaeological evidence of continued urban habitation supports this gradualist view.", skill:"Central Ideas & Details", stem:"Which choice best states the main idea?", options:["Rome's fall was a single sudden event.","Modern scholarship favors gradual decline over sudden collapse.","Archaeology disproves Rome ever declined.","Trade expanded after 476 CE."], correctIndex:1, explanation:"Directly matches the passage's central contrast." },
+  { passageTitle:"Theater of Empire", passageText:"Byzantine emperors used elaborate court ceremony to project continuity with ancient Rome even as territory contracted sharply. Envoys were overwhelmed with mechanical marvels and rigid protocol, a strategy meant to obscure military weakness behind theatrical grandeur.", skill:"Words in Context", stem:"As used in the passage, \u201cobscure\u201d most nearly means", options:["clarify","conceal","celebrate","measure"], correctIndex:1, explanation:"To 'obscure weakness' means to conceal it." },
+  { passageTitle:"Untraceable Origins", passageText:"Trade records show rising spice imports from the twelfth century, coinciding with expanded European-Asian contact via sea and land routes. Historians note records can't establish which route contributed most, since goods from multiple routes were often recorded under one port's general ledger without distinguishing origin.", skill:"Inferences", stem:"Which choice is best supported?", options:["Each route's exact contribution can't be determined from records alone.","Sea routes were definitively more important.","Spice imports declined after the twelfth century.","Trade stopped after the twelfth century."], correctIndex:0, explanation:"Matches the passage's explicit statement about record limitations." },
+  { passageTitle:"Wider Roads, More Traffic", passageText:"Planners debate whether wider roads reduce congestion or worsen it via induced demand. A study of 30 metro areas found traffic volumes rose by nearly the same percentage as capacity increases within five years, largely erasing relief.", skill:"Command of Evidence", stem:"Which choice best evidences induced demand?", options:["Planners have debated wider roads for years.","Traffic rose nearly as much as capacity increased.","The study tracked 30 metro areas.","The study spanned two decades."], correctIndex:1, explanation:"The quantitative finding is the direct evidence." },
+  { passageTitle:"Zoning's Unintended Turn", passageText:"Zoning historically separated residential and commercial use, justified as protecting homeowners from pollution and noise. Critics argue strict separation forces longer commutes and car dependency. The author raises the original justification not to defend it, but to contrast it with modern unintended consequences.", skill:"Text Structure & Purpose", stem:"Why mention the original justification?", options:["To argue pollution concerns are irrelevant now.","To contrast it with unintended modern consequences.","To argue zoning should be abolished immediately.","To explain enforcement mechanisms."], correctIndex:1, explanation:"The passage states this contrast directly." },
+  { passageTitle:"Building In, Not Out", passageText:"As cities densify, some planners advocate \u201cinfill development\u201d on vacant urban lots rather than outward expansion. Proponents say infill preserves habitat and shortens commutes; critics say it strains aging infrastructure not designed to accommodate added density.", skill:"Words in Context", stem:"As used in the passage, \u201caccommodate\u201d most nearly means", options:["reject","provide for or support","photograph","reduce"], correctIndex:1, explanation:"Infrastructure 'not designed to accommodate' means not designed to support." },
+  { passageTitle:"On Sleep and Memory", passageText:"Sleep researchers once assumed the brain was largely inactive during sleep. Neuroimaging beginning in the 1990s overturned this, revealing regions active during REM sleep at levels comparable to or exceeding wakefulness. This activity supports memory consolidation: information encountered during the day is selectively strengthened or discarded during specific sleep stages.", skill:"Central Ideas & Details", stem:"Which choice best states the main idea?", options:["The brain is completely inactive during sleep.","Sleep is an active process involved in memory consolidation, not passive rest.","REM sleep always shows less activity than wakefulness.","Memory consolidation only occurs while awake."], correctIndex:1, explanation:"Matches the passage's explicit reframing of sleep." },
+  { passageTitle:"Restoring with Restraint", passageText:"Restorers of Renaissance frescoes must work with extraordinary restraint, since aggressive cleaning can strip not just grime but the artist's original final shading layers. Modern philosophy favors minimal, reversible interventions that can be undone if a mistake is later discovered.", skill:"Words in Context", stem:"As used in the passage, \u201crestraint\u201d most nearly means", options:["aggressive force","self-controlled moderation","financial limitation","artistic decoration"], correctIndex:1, explanation:"Working 'with restraint' means with controlled moderation." },
+  { passageTitle:"An Uncertain Effect", passageText:"A city's 2018 minimum wage increase was followed by rising average pay and a modest decline in entry-level postings. Economists disagree on causation: some blame the wage increase; others point to a simultaneous regional slowdown, noting neighboring cities without wage increases saw similar declines.", skill:"Inferences", stem:"Which choice is best supported?", options:["The wage increase was definitely the sole cause.","There is reasonable uncertainty about the wage increase's role.","Postings increased significantly after the raise.","Neighboring cities also raised wages in 2018."], correctIndex:1, explanation:"Matches the passage's presentation of genuine disagreement." },
+  { passageTitle:"Grammar Before Words", passageText:"Linguists debate whether infants have innate grammatical capacity or acquire language purely through exposure. A study tracking infant eye movements found seven-month-olds could distinguish well-formed from ill-formed nonsense-syllable sequences despite no prior exposure to the specific patterns \u2014 cited as evidence for innate grammatical sensitivity.", skill:"Command of Evidence", stem:"Which choice best evidences innate grammatical sensitivity?", options:["Linguists have long debated language acquisition.","Infants had no prior exposure to the specific patterns.","Seven-month-olds distinguished well- from ill-formed sequences despite no prior exposure.","The study tracked eye movements."], correctIndex:2, explanation:"The specific behavioral result is the direct evidence." },
+  { passageTitle:"Knowledge Beyond Facts", passageText:"A philosopher's thought experiment imagines someone who has memorized every physical fact about color perception but never seen color firsthand. The point isn't a claim about neuroscience, but a challenge to the view that all knowledge reduces to physical facts \u2014 the person would learn something new upon finally seeing color.", skill:"Text Structure & Purpose", stem:"Why does the philosopher raise this thought experiment?", options:["To make a claim about neurons.","To challenge the view that all knowledge is physical facts.","To prove color perception is arbitrary.","To argue physical facts are irrelevant."], correctIndex:1, explanation:"Matches the passage's stated purpose directly." }
+];
+
+const GRAMMAR_POOL = [
+  { sentence:"The Continental Congress convened in Philadelphia in 1774___ delegates from twelve colonies attended.", options:[", ", "; ", "", ", the"], correctIndex:1, skill:"Boundaries", rule:"Two independent clauses need a period, semicolon, or comma+conjunction — not a comma alone, nothing, or an inserted article." },
+  { sentence:"The collection of early manuscripts ___ housed in a climate-controlled vault.", options:["is","are","were","have been"], correctIndex:0, skill:"Subject-Verb Agreement", rule:"'Collection' is singular; 'of early manuscripts' is a prepositional phrase, so the verb is singular: 'is.'" },
+  { sentence:"The committee submitted ___ final report to Congress in early 1776.", options:["their","its","it's","there"], correctIndex:1, skill:"Pronoun-Antecedent Agreement", rule:"'Committee' is a singular collective noun; formal Standard English requires 'its,' not 'their.'" },
+  { sentence:"___, the treaty was ratified only after several months of debate.", options:["Drafted hastily by a small committee","Having drafted it hastily","A small committee, drafting hastily,","Hastily, by a small committee drafting"], correctIndex:0, skill:"Modifier Placement", rule:"The opening modifier must logically describe 'treaty.' Only the first option correctly modifies it." },
+  { sentence:"By the time the convention adjourned, delegates ___ nearly a dozen compromises.", options:["negotiate","negotiated","had negotiated","were negotiating"], correctIndex:2, skill:"Verb Tense Sequencing", rule:"An action completed before another past action needs the past perfect: 'had negotiated.'" },
+  { sentence:"The final draft, ___ revised twice before ratification, still preserved the original preamble.", options:["having been","have been","was","being"], correctIndex:0, skill:"Nonessential Clause / Verb Form", rule:"A nonessential participial clause needs a participle: 'having been.'" },
+  { sentence:"The delegates from Virginia argued more forcefully for independence than ___.", options:["the delegates from New York","New York","them","those from New York's delegates"], correctIndex:0, skill:"Logical Comparison", rule:"Comparisons must compare like items: delegates to delegates." },
+  { sentence:"Sound travels through air as a pressure wave___ it cannot travel through a vacuum.", options:[", ", "; ", "", ", it"], correctIndex:1, skill:"Boundaries", rule:"Two independent clauses require a semicolon or period." },
+  { sentence:"The set of chemical properties that define an element ___ unique to that element.", options:["is","are","were","have been"], correctIndex:0, skill:"Subject-Verb Agreement", rule:"'Set' is singular; the following phrase is an interrupter." },
+  { sentence:"___, the reaction produced an unexpected burst of heat.", options:["Mixed without proper cooling","Having mixed it without cooling","The chemist, mixing without cooling,","Without cooling, mixing occurred"], correctIndex:0, skill:"Modifier Placement", rule:"Only the first option logically modifies 'the reaction.'" },
+  { sentence:"The boiling point of ethanol is lower than ___.", options:["water","that of water","the temperature in water","boiling"], correctIndex:1, skill:"Logical Comparison", rule:"'That of water' correctly stands in for 'the boiling point of water.'" },
+  { sentence:"The city council debated the proposal for hours___ no vote was taken that evening.", options:[", ", "; ", "", ", it"], correctIndex:1, skill:"Boundaries", rule:"Two independent clauses need a semicolon or period." },
+  { sentence:"The results of the traffic study ___ surprising to city planners.", options:["was","were","is","has been"], correctIndex:1, skill:"Subject-Verb Agreement", rule:"'Results' is plural, so the verb is plural: 'were.'" },
+  { sentence:"By the time the new highway opened, traffic engineers ___ its effects for over a year.", options:["study","studied","had studied","were studying"], correctIndex:2, skill:"Verb Tense Sequencing", rule:"Past perfect for an action completed before another past event." },
+  { sentence:"The commute times in the newly zoned district were longer than ___.", options:["the old district","those in the old district","the old district's traffic","before"], correctIndex:1, skill:"Logical Comparison", rule:"Compare commute times to commute times." },
+  { sentence:"Renewable energy adoption has accelerated worldwide___ fossil fuel companies continue to invest heavily in extraction.", options:[", ", "; ", "", ", it"], correctIndex:1, skill:"Boundaries", rule:"Two independent clauses require a semicolon or period." },
+  { sentence:"The number of applicants to the program ___ increased significantly this year.", options:["has","have","were","are"], correctIndex:0, skill:"Subject-Verb Agreement", rule:"'The number of X' is singular ('has'); 'A number of X' would be plural — a commonly tested distinction." },
+  { sentence:"The researchers doubled the sample size and changed the survey method, ___ improved the response rate.", options:["which","this","it","that action"], correctIndex:0, skill:"Pronoun-Antecedent Clarity", rule:"'Which' properly introduces a relative clause referring to the prior action; a standalone 'this' is a vague reference here." },
+  { sentence:"___, the museum's new wing was designed to house the growing photography collection.", options:["Recently completed","Having recently completed it","The architects, completing it recently,","Recently, completing"], correctIndex:0, skill:"Modifier Placement", rule:"Only the first option logically modifies 'the museum's new wing.'" },
+  { sentence:"By next spring, the committee ___ its review of all fifty applications.", options:["completes","will complete","will have completed","completed"], correctIndex:2, skill:"Verb Tense Sequencing", rule:"Future perfect signals completion before a specified future point." },
+  { sentence:"Students ___ arrive after the bell will need a late pass.", options:["who","who,","which","which,"], correctIndex:0, skill:"Essential Clauses", rule:"Essential/restrictive clauses identifying which specific noun use no commas; 'who' refers to people." },
+  { sentence:"The novel's pacing is slower than ___.", options:["most contemporary thrillers","most contemporary thriller writers","how most contemporary thrillers are written","most contemporary thrillers' authors"], correctIndex:0, skill:"Logical Comparison", rule:"Compare the novel (a book) to other books, not to writers." },
+  { sentence:"The internship required students to conduct interviews, ___ data, and to write a final report.", options:["analyzing","analyze","the analysis of","having analyzed"], correctIndex:1, skill:"Parallel Structure", rule:"Items in a series sharing an implied 'to' must match form: 'conduct... analyze... write.'" },
+  { sentence:"Either the professor or her graduate assistants ___ available during office hours.", options:["is","are","was","has been"], correctIndex:1, skill:"Subject-Verb Agreement — Compound Subjects", rule:"With 'either...or,' the verb agrees with the nearer subject; 'assistants' (plural) is closer, so 'are.'" }
+];
+
+const RHET_POOL = [
+  { context:"- Loss aversion describes people's tendency to feel losses more intensely than equivalent gains.\n- A study found investors held losing stocks 30% longer than winning stocks.\n- The same study found no significant age-based difference.\n- Loss aversion was first described by Kahneman and Tversky.", question:"The student wants to emphasize a specific real-world consequence of loss aversion. Which choice most effectively does this?", options:["Loss aversion, first described by Kahneman and Tversky, affects people of all ages equally.","A study found investors held losing stocks 30% longer than winning stocks, consistent with loss aversion.","Psychologists have studied loss aversion since Kahneman and Tversky.","Loss aversion affects both losses and gains predictably."], correctIndex:1, skill:"Rhetorical Synthesis", explanation:"Only this choice gives a concrete real-world consequence." },
+  { context:"- Anchoring occurs when an initial number influences later judgments, even when arbitrary.\n- Students who saw a high starting number gave higher estimates.\n- The effect persisted even when students were told the number was random.\n- Anchoring is exploited in retail 'original price' markups.", question:"The student wants to show anchoring persists even when people know the anchor is meaningless. Which choice most effectively does this?", options:["Anchoring is used by retailers to make sale prices attractive.","An initial number can influence later judgments.","The effect persisted even after students were told the number was random.","Anchoring was demonstrated in a classroom experiment."], correctIndex:2, skill:"Rhetorical Synthesis", explanation:"Only this choice addresses persistence despite known arbitrariness." },
+  { context:"- Default options strongly influence choices.\n- A retirement study found enrollment jumped from 40% to 90% with automatic enrollment.\n- The study covered employees across industries.\n- Default effects are a form of 'choice architecture.'", question:"The student wants to support the claim that defaults dramatically change behavior, using a statistic. Which choice most effectively does this?", options:["Default options are a well-known example of choice architecture.","Enrollment jumped from 40% to 90% after switching to automatic enrollment.","The study covered many industries.","Most people keep whatever is pre-selected."], correctIndex:1, skill:"Rhetorical Synthesis", explanation:"Only this choice provides the specific statistic." },
+  { context:"- Present bias overweights immediate rewards relative to future ones.\n- Users who could delay a purchase 24 hours canceled it 35% of the time.\n- The app also tested a version without any delay option.\n- Present bias is also called 'hyperbolic discounting.'", question:"The student wants to introduce an alternative technical term for present bias. Which choice most effectively does this?", options:["Present bias, also known as hyperbolic discounting, overweights immediate rewards.","A savings app tested a delay feature.","Users canceled purchases 35% of the time.","The study included a comparison group."], correctIndex:0, skill:"Rhetorical Synthesis", explanation:"Only this choice introduces the alternate term." },
+  { context:"- Urban heat islands make cities warmer than surrounding rural areas.\n- 'Cool roofs' reduced peak summer temperatures by up to 5°F in one study.\n- Installation costs were roughly 20% higher than standard roofing.\n- Cool roofs are most effective in hot, sunny climates.", question:"The student wants to present a specific quantified benefit of cool roofs. Which choice most effectively does this?", options:["Urban heat islands make cities warmer than rural areas.","Cool roofs reduced peak temperatures by up to 5°F in treated buildings.","Installation costs were roughly 20% higher.","Cool roofs work best in hot, sunny climates."], correctIndex:1, skill:"Rhetorical Synthesis", explanation:"Only this choice gives the quantified benefit." },
+  { context:"- The hippocampus is central to forming new long-term memories.\n- Patients with hippocampal damage often retain old memories but can't form new ones.\n- A famous case involved a patient known as H.M.\n- H.M. had surgery in the 1950s for severe epilepsy.", question:"The student wants to support the hippocampus claim using a specific case. Which choice most effectively does this?", options:["The hippocampus plays a central role in memory.","Patients like H.M. often cannot form new long-term memories after hippocampal damage.","H.M. had surgery in the 1950s for epilepsy.","Memory formation is a complex process."], correctIndex:1, skill:"Rhetorical Synthesis", explanation:"Only this choice cites the specific case as evidence." },
+  { context:"- Tariffs are taxes on imported goods.\n- A 2019 analysis found tariffs raised consumer prices by an average of 4.5%.\n- The tariffs aimed to protect domestic manufacturing jobs.\n- Economists disagree on whether benefits outweighed costs.", question:"The student wants to highlight a specific economic cost of the tariffs. Which choice most effectively does this?", options:["Tariffs are taxes on imported goods.","A 2019 analysis found tariffs raised consumer prices by an average of 4.5%.","The tariffs aimed to protect manufacturing jobs.","Economists disagree about the tariffs' value."], correctIndex:1, skill:"Rhetorical Synthesis", explanation:"Only this choice gives the specific cost statistic." },
+  { context:"- Exoplanets orbit stars outside our solar system.\n- The transit method detects dimming as a planet passes in front of its star.\n- Over 5,000 exoplanets have been confirmed.\n- The transit method found most confirmed exoplanets.", question:"The student wants to explain how the transit method works. Which choice most effectively does this?", options:["Exoplanets orbit stars outside our solar system.","The transit method detects dimming as a planet passes in front of its star.","Over 5,000 exoplanets are confirmed.","The transit method found most exoplanets."], correctIndex:1, skill:"Rhetorical Synthesis", explanation:"Only this choice explains the mechanism." },
+  { context:"- Handwashing reduces spread of many infectious diseases.\n- A campaign raised handwashing rates from 15% to 55% of households.\n- Diarrheal disease cases dropped roughly 30% after the campaign.\n- The campaign used community health worker household visits.", question:"The student wants to link the campaign to a specific health outcome. Which choice most effectively does this?", options:["Handwashing reduces infectious disease spread.","The campaign raised handwashing rates from 15% to 55%.","Diarrheal cases dropped roughly 30% after the campaign.","The campaign used household visits."], correctIndex:2, skill:"Rhetorical Synthesis", explanation:"Only this choice links to the measured health outcome." },
+  { context:"- Early machine translation used hand-coded grammar rules.\n- Modern neural systems learn from large bilingual datasets.\n- A 2016 comparison found neural systems cut errors by roughly 60% versus rule-based systems.\n- Neural systems require significant computing power.", question:"The student wants to quantify neural translation's improvement. Which choice most effectively does this?", options:["Early systems used hand-coded rules.","Modern systems learn from bilingual datasets.","A 2016 comparison found neural systems cut errors by roughly 60%.","Neural systems require significant computing power."], correctIndex:2, skill:"Rhetorical Synthesis", explanation:"Only this choice gives the specific improvement statistic." },
+  { context:"- Radiocarbon dating measures carbon-14 decay to estimate age.\n- The technique is reliable for objects up to about 50,000 years old.\n- It famously dated the Dead Sea Scrolls within a few centuries of estimates.\n- Sample contamination can introduce dating errors.", question:"The student wants a well-known example of radiocarbon dating's application. Which choice most effectively does this?", options:["Radiocarbon dating measures carbon-14 decay.","The technique works up to about 50,000 years.","It famously dated the Dead Sea Scrolls within a few centuries.","Contamination can cause errors."], correctIndex:2, skill:"Rhetorical Synthesis", explanation:"Only this choice gives the well-known example." },
+  { context:"- Teen social media use has risen sharply over the past decade.\n- Overall screen time showed no significant correlation with life satisfaction.\n- Passive scrolling specifically correlated with lower reported mood.\n- Active use like messaging showed no such negative correlation.", question:"The student wants to distinguish two types of social media use and their effects. Which choice most effectively does this?", options:["Social media use has risen sharply.","Overall screen time showed no correlation with satisfaction.","Passive scrolling was linked to lower mood, while active use showed no such link.","The study was longitudinal."], correctIndex:2, skill:"Rhetorical Synthesis", explanation:"Only this choice distinguishes the two use types and their differing effects." },
+  { context:"- Battery storage costs have fallen roughly 80% over the past decade.\n- Falling costs made solar-plus-battery increasingly economical.\n- Grid operators use storage to smooth renewable supply fluctuations.\n- Critics argue current battery tech can't fully replace fossil backup.", question:"The student wants to explain why solar-plus-battery has become more viable. Which choice most effectively does this?", options:["Battery costs have fallen roughly 80% over a decade, making solar-plus-battery increasingly economical.","Grid operators use storage to smooth fluctuations.","Critics argue batteries can't replace fossil backup.","Solar is a renewable energy form."], correctIndex:0, skill:"Rhetorical Synthesis", explanation:"Only this choice explains the viability shift with the statistic." },
+  { context:"Behavioral economists initially assumed more information would always lead to better decisions. ___ several studies later found excessive information often overwhelmed decision-makers, leading to worse outcomes.", question:"Which choice completes the text with the most logical transition?", options:["Similarly,","However,","For example,","As a result,"], correctIndex:1, skill:"Transitions", explanation:"Direct contrast with the initial assumption requires 'However.'" },
+  { context:"A study found framing a medical decision in survival-rate terms made patients more likely to choose treatment. ___ a related study found the same framing effect held for financial risk disclosures.", question:"Which choice completes the text with the most logical transition?", options:["In contrast,","Similarly,","Nevertheless,","Instead,"], correctIndex:1, skill:"Transitions", explanation:"The second study confirms and extends the first — continuation." },
+  { context:"Nudges are often marketed as low-cost ways to improve decisions without restricting choice. ___ critics argue nudges can be used to manipulate behavior against a person's interest.", question:"Which choice completes the text with the most logical transition?", options:["Additionally,","Consequently,","However,","For instance,"], correctIndex:2, skill:"Transitions", explanation:"Critics' view contrasts directly with the marketed benefit." },
+  { context:"Early urban planners assumed wider highways would permanently ease congestion. ___ long-term data revealed expanded capacity often just attracted more drivers, called induced demand.", question:"Which choice completes the text with the most logical transition?", options:["Similarly,","However,","For example,","Consequently,"], correctIndex:1, skill:"Transitions", explanation:"The data contradicts the planners' assumption." },
+  { context:"Early economic models assumed consumers always act rationally. ___ behavioral economists have documented consistent, predictable irrational decision patterns across many contexts.", question:"Which choice completes the text with the most logical transition?", options:["Similarly,","However,","For example,","Therefore,"], correctIndex:1, skill:"Transitions", explanation:"Direct contradiction of the initial assumption." },
+  { context:"A new vaccine showed strong efficacy in controlled clinical trials. ___ real-world effectiveness studies after wider rollout confirmed similarly strong protection rates.", question:"Which choice completes the text with the most logical transition?", options:["In contrast,","Similarly,","Instead,","Nonetheless,"], correctIndex:1, skill:"Transitions", explanation:"The second finding confirms the first — continuation." },
+  { context:"Proponents argue the new zoning policy will increase affordable housing supply. ___ opponents contend it will strain infrastructure without meaningfully lowering costs.", question:"Which choice completes the text with the most logical transition?", options:["Additionally,","In contrast,","As a result,","For instance,"], correctIndex:1, skill:"Transitions", explanation:"Opponents' view directly contrasts with proponents'." },
+  { context:"The company's first-quarter earnings fell short of analyst expectations. ___ its stock price dropped nearly 8% in after-hours trading.", question:"Which choice completes the text with the most logical transition?", options:["However,","Similarly,","As a result,","Nevertheless,"], correctIndex:2, skill:"Transitions", explanation:"The stock drop is a direct consequence of the earnings miss." },
+  { context:"Traditional classroom instruction relies heavily on lectures and textbook reading. ___ project-based learning emphasizes hands-on problem solving and collaborative work.", question:"Which choice completes the text with the most logical transition?", options:["Consequently,","In contrast,","Similarly,","For example,"], correctIndex:1, skill:"Transitions", explanation:"The two approaches are being directly contrasted." }
+];
+
+const MATH_TOPICS = ["Linear Equations & Systems","Advanced Functions & Nonlinear Equations","Exponents, Radicals & Rational Expressions","Quadratic Equations & Functions","Ratios, Rates, Percentages & Unit Conversion","Statistics, Probability & Data Inference","Geometry: Lines, Angles, Triangles & Circles","Right-Triangle Trigonometry","Multi-Step Problem Solving & Data Analysis","Systems of Inequalities & Absolute Value","Polynomial Operations & Factoring","Exponential Growth & Decay"];
+
+const MATH_POOL = {
+  "Linear Equations & Systems":[
+    { skill:"Systems of Equations", stem:"If 3x + 2y = 16 and x - y = 2, what is the value of x + y?", options:["4","6","7.6","8.4"], correctIndex:1, explanation:"x=y+2. 3(y+2)+2y=16 → 5y=10 → y=2, x=4. x+y=6." },
+    { skill:"Perpendicular Slope", stem:"A line passes through (2,5) and (6,17). What is the slope of a perpendicular line?", options:["3","1/3","-1/3","-3"], correctIndex:2, explanation:"Slope=12/4=3. Perpendicular = -1/3." },
+    { skill:"Systems — Infinite Solutions", stem:"For what value of k does 4x+6y=12 and 2x+3y=k have infinitely many solutions?", options:["3","6","12","24"], correctIndex:1, explanation:"Dividing eq1 by 2 gives 2x+3y=6; matches eq2 only when k=6." },
+    { skill:"Rate Word Problem", stem:"A tank starts with 40L and drains at 2.5L/min while a pump adds 1L/min. When is it empty?", options:["16","20","24 3/4","26 2/3"], correctIndex:3, explanation:"Net rate=1.5L/min. 40/1.5=26 2/3 min." }
+  ],
+  "Advanced Functions & Nonlinear Equations":[
+    { skill:"Function Evaluation", stem:"If f(x)=2x^2-3x+1, what is f(-2)?", options:["9","11","15","17"], correctIndex:2, explanation:"2(4)-3(-2)+1=8+6+1=15." },
+    { skill:"Function Composition", stem:"If f(x)=x+3 and g(x)=x^2, what is g(f(2))?", options:["10","13","25","28"], correctIndex:2, explanation:"f(2)=5, g(5)=25." },
+    { skill:"Nonlinear Systems", stem:"What is a solution to y=x^2-4 and y=2x-1?", options:["(3, 5)","(2, 3)","(-1, 4)","(4, 5)"], correctIndex:0, explanation:"x^2-2x-3=0 → (x-3)(x+1)=0 → x=3, y=5." },
+    { skill:"Vertex — Max Value", stem:"h(t)=-16t^2+64t models height. What's the max height?", options:["48","56","64","72"], correctIndex:2, explanation:"Vertex t=2. h(2)=-64+128=64." }
+  ],
+  "Exponents, Radicals & Rational Expressions":[
+    { skill:"Exponent Rules", stem:"Simplify: (2x^3y^2)^2 / (4x^2y)", options:["x^4y^3","x^6y^4","x^5y^3","x^4y^4"], correctIndex:0, explanation:"4x^6y^4 / 4x^2y = x^4y^3." },
+    { skill:"Radical Equations", stem:"Solve: sqrt(2x+3) = 5", options:["8","9","11","14"], correctIndex:2, explanation:"2x+3=25 → x=11." },
+    { skill:"Rational Simplification", stem:"Simplify: (x^2-9)/(x+3)", options:["x-3","x+3","x^2-3","x-9/3"], correctIndex:0, explanation:"Factors to (x-3)(x+3)/(x+3)=x-3." },
+    { skill:"Extraneous Roots", stem:"Solve: sqrt(x+7)=x-5. Which x is valid?", options:["2","5","9","11"], correctIndex:2, explanation:"x=9 or 2; x=2 fails the check (extraneous), x=9 checks out." }
+  ],
+  "Quadratic Equations & Functions":[
+    { skill:"Quadratic Formula/Factoring", stem:"Solve: 2x^2-5x-3=0", options:["x=-1/2 or x=3","x=1/2 or x=-3","x=-1 or x=3/2","x=1 or x=-3/2"], correctIndex:0, explanation:"(2x+1)(x-3)=0." },
+    { skill:"Vertex Form", stem:"f(x)=(x-4)^2+7 has a minimum value of", options:["4","7","-4","-7"], correctIndex:1, explanation:"Minimum value is k=7." },
+    { skill:"Discriminant", stem:"How many real solutions does x^2+6x+10=0 have?", options:["0","1","2","Cannot be determined"], correctIndex:0, explanation:"Discriminant=36-40=-4<0." },
+    { skill:"Quadratic Word Problem", stem:"h(t)=-5t^2+20t. When (besides t=0) does the ball hit the ground?", options:["2","4","5","10"], correctIndex:1, explanation:"-5t(t-4)=0 → t=4." }
+  ],
+  "Ratios, Rates, Percentages & Unit Conversion":[
+    { skill:"Percent Change", stem:"Volume increases from 250mL to 300mL. Percent increase?", options:["16.7%","20%","25%","50%"], correctIndex:1, explanation:"50/250=20%." },
+    { skill:"Unit Conversion", stem:"Rate is 0.05 mol/sec. Moles in 4 minutes?", options:["3","12","20","24"], correctIndex:1, explanation:"4 min=240 sec. 0.05×240=12." },
+    { skill:"Ratios", stem:"3:5 acid to water, 40mL total. How much acid?", options:["12","15","18","24"], correctIndex:1, explanation:"3/8 × 40=15." },
+    { skill:"Combined Rates", stem:"Pump A: 6 hrs. Pump B: 3 hrs. Together?", options:["1.5","2","2.5","4.5"], correctIndex:1, explanation:"1/6+1/3=1/2 → 2 hours." }
+  ],
+  "Statistics, Probability & Data Inference":[
+    { skill:"Median", stem:"Data: 4,7,7,9,13. Median?", options:["4","7","8","9"], correctIndex:1, explanation:"Middle value of 5 sorted values is 7." },
+    { skill:"Independent Events", stem:"Fair coin flipped twice. P(heads both times)?", options:["1/2","1/3","1/4","1/8"], correctIndex:2, explanation:"1/2 × 1/2 = 1/4." },
+    { skill:"Weighted Average", stem:"30 students avg 80. 10 more join avg 90. New overall average?", options:["82.5","83","85","86"], correctIndex:0, explanation:"(2400+900)/40=82.5." },
+    { skill:"Percentage Points vs Percent", stem:"Transit use rose from 30% to 45%. Increase in percentage points?", options:["15 percentage points","50%","1.5 percentage points","3 percentage points"], correctIndex:0, explanation:"45-30=15 points; 50% would be the relative increase (a trap)." }
+  ],
+  "Geometry: Lines, Angles, Triangles & Circles":[
+    { skill:"Circle Area from Circumference", stem:"A circle has circumference 18\u03c0. What is its area?", options:["9\u03c0","18\u03c0","81\u03c0","324\u03c0"], correctIndex:2, explanation:"r=9 from C=2\u03c0r=18\u03c0. Area=\u03c0(81)=81\u03c0." },
+    { skill:"Right Triangle — Missing Leg", stem:"Right triangle: one leg 9, hypotenuse 15. Other leg?", options:["6","12","18","21"], correctIndex:1, explanation:"sqrt(225-81)=sqrt(144)=12." },
+    { skill:"Supplementary Angles", stem:"Two supplementary angles; one is 3× the other. Smaller angle?", options:["30","36","45","60"], correctIndex:2, explanation:"x+3x=180 → x=45." },
+    { skill:"Surface Area", stem:"Rectangular prism 4×5×6. Surface area?", options:["120","140","148","160"], correctIndex:2, explanation:"2(20+24+30)=148." }
+  ],
+  "Right-Triangle Trigonometry":[
+    { skill:"Sine/Cosine Relationship", stem:"sin(A)=3/5. What is cos(A)?", options:["3/5","4/5","5/3","5/4"], correctIndex:1, explanation:"3-4-5 triangle: cos=4/5." },
+    { skill:"Tangent Ratio", stem:"Right triangle legs 8 and 15. Tangent of angle opposite the 8-side?", options:["8/15","15/8","8/17","15/17"], correctIndex:0, explanation:"tan=opposite/adjacent=8/15." },
+    { skill:"Special Angle", stem:"If tan(\u03b8)=1, 0\u00b0<\u03b8<90\u00b0, what is \u03b8?", options:["30\u00b0","45\u00b0","60\u00b0","90\u00b0"], correctIndex:1, explanation:"tan(45\u00b0)=1." },
+    { skill:"Applied Trig", stem:"A 10-ft ladder makes a 60\u00b0 angle with the ground. Height reached (nearest ft)?", options:["5","7","9","10"], correctIndex:2, explanation:"10×sin(60\u00b0)≈8.66≈9." }
+  ],
+  "Multi-Step Problem Solving & Data Analysis":[
+    { skill:"Markup and Discount", stem:"Wholesale $50, marked up 40%, then 25% off during a sale. Sale price?", options:["$45","$50","$52.50","$56"], correctIndex:2, explanation:"50×1.4=70; 70×0.75=52.50." },
+    { skill:"Average Speed", stem:"120mi in 2hrs, then 180mi in 3hrs. Average speed overall?", options:["55","60","65","70"], correctIndex:1, explanation:"300mi/5hrs=60mph." },
+    { skill:"Proportions", stem:"2.5 cups flour for 20 cookies. Cups for 50 cookies?", options:["5","5.5","6.25","7"], correctIndex:2, explanation:"2.5/20 × 50 = 6.25." },
+    { skill:"Break-Even Analysis", stem:"Revenue $12/unit, fixed cost $2,000, variable cost $4/unit. Break-even units?", options:["200","250","300","500"], correctIndex:1, explanation:"8x=2000 → x=250." }
+  ],
+  "Systems of Inequalities & Absolute Value":[
+    { skill:"Absolute Value Equations", stem:"Solve: |2x-5|=9", options:["x=7 or x=-2","x=2 or x=7","x=-7 or x=2","x=7 only"], correctIndex:0, explanation:"2x-5=9→x=7; 2x-5=-9→x=-2." },
+    { skill:"Systems of Inequalities", stem:"Which point satisfies y>2x-1 and y<-x+5?", options:["(1, 3)","(3, 1)","(0, -2)","(4, 4)"], correctIndex:0, explanation:"(1,3): 3>1 ✓ and 3<4 ✓; the others fail one inequality." },
+    { skill:"Absolute Value Inequalities", stem:"Solve: |x+3|<7", options:["-10 < x < 4","-4 < x < 10","x < 4","x > -10"], correctIndex:0, explanation:"-7<x+3<7 → -10<x<4." },
+    { skill:"Compound Inequalities", stem:"2x-3\u22657 and x<10. Solution set?", options:["5 \u2264 x < 10","x \u2265 5","x < 10","5 < x \u2264 10"], correctIndex:0, explanation:"x\u22655 combined with x<10." }
+  ],
+  "Polynomial Operations & Factoring":[
+    { skill:"Factoring Trinomials", stem:"Factor completely: x^2-5x-24", options:["(x-8)(x+3)","(x+8)(x-3)","(x-6)(x+4)","(x-4)(x+6)"], correctIndex:0, explanation:"-8×3=-24, -8+3=-5." },
+    { skill:"Polynomial Multiplication", stem:"Simplify: (3x+2)(x-4)", options:["3x^2-10x-8","3x^2-14x-8","3x^2-10x+8","3x^2+10x-8"], correctIndex:0, explanation:"3x^2-12x+2x-8=3x^2-10x-8." },
+    { skill:"Difference of Squares", stem:"Factor: 4x^2-25", options:["(2x-5)(2x+5)","(4x-5)(x+5)","(2x-25)(2x+1)","(x-5)(4x+5)"], correctIndex:0, explanation:"Difference of squares pattern." },
+    { skill:"Sum of Roots", stem:"x^2+bx+18 factors as (x+2)(x+9). Value of b?", options:["11","18","20","7"], correctIndex:0, explanation:"2+9=11=b." }
+  ],
+  "Exponential Growth & Decay":[
+    { skill:"Exponential Growth", stem:"Bacteria double every 3 hrs, starting at 200. Population after 9 hrs?", options:["800","1200","1600","3200"], correctIndex:2, explanation:"3 doublings: 200×2^3=1600." },
+    { skill:"Exponential Decay", stem:"Car depreciates 15%/yr from $20,000. Value after 2 years?", options:["$14,450","$15,000","$17,000","$13,000"], correctIndex:0, explanation:"20000×0.85^2=14,450." },
+    { skill:"Identifying Decay", stem:"Which function represents exponential decay?", options:["f(x)=5(1.2)^x","f(x)=5(0.8)^x","f(x)=5x^2","f(x)=5+0.8x"], correctIndex:1, explanation:"Base < 1 means decay." },
+    { skill:"Solving Exponential Equations", stem:"A=1000(1.05)^t. When does A first exceed $1,500 (nearest year)?", options:["7","8","9","10"], correctIndex:2, explanation:"t\u2248ln(1.5)/ln(1.05)\u22488.3, so t=9." }
+  ]
+};
+
+const WRITING_POOL = [
+  { task:"Revise the notes into one or two clear, concise sentences explaining why vacuum-chamber drop experiments are strong evidence for gravity's mass-independence.", sourceNotes:"- Vacuum chambers remove air resistance entirely.\n- Air resistance is why light objects normally seem to fall slower.\n- In a vacuum chamber, a feather and hammer fall at the same rate.\n- This matches the prediction that acceleration doesn't depend on mass.", rubric:["Uses only relevant notes","States the causal logic clearly","Concise, no redundant restatement","Grammatically clean"], modelAnswer:"Because vacuum chambers eliminate air resistance — the main reason light objects normally seem to fall slower — a feather and a hammer dropped inside one fall at the same rate, confirming gravitational acceleration doesn't depend on mass." },
+  { task:"Using the notes, write 2-3 sentences explaining induced demand and its practical implication for city planning, in your own words.", sourceNotes:"- Induced demand: added road capacity often gets filled by new drivers.\n- A 20-year study across 30 metro areas found traffic rose nearly as much as capacity did.\n- Implication: cities may need transit investment, not just highway-widening.", rubric:["Defines induced demand accurately","States the planning implication","Concise","Grammatically clean"], modelAnswer:"Induced demand describes how expanding road capacity often fails to ease congestion, since the new capacity simply attracts more drivers. A 20-year study across 30 metro areas found traffic volumes rose almost as much as capacity did, suggesting cities may need transit investment rather than relying on highway-widening alone." },
+  { task:"Revise the notes into 1-2 sentences explaining why the keystone species concept matters for conservation planning.", sourceNotes:"- A keystone species has an outsized ecological effect relative to its abundance.\n- Removing one can trigger cascading ecosystem changes.\n- Conservation programs increasingly prioritize protecting keystone species specifically.\n- Sea otters are a commonly cited example.", rubric:["Defines keystone species accurately","Explains the conservation implication","Concise","Grammatically clean"], modelAnswer:"Because a keystone species has an outsized effect on its ecosystem relative to its numbers, removing it can trigger disproportionate cascading changes — which is why conservation programs increasingly prioritize protecting keystone species specifically, not just the most abundant ones." },
+  { task:"Revise the notes into 1-2 sentences explaining why default options are a powerful tool in 'choice architecture.'", sourceNotes:"- Defaults are choices people receive automatically unless they opt out.\n- Most people stick with whatever default is set.\n- A retirement study found enrollment jumped from 40% to 90% with automatic enrollment.\n- This is studied under 'choice architecture.'", rubric:["Defines the default effect accurately","Uses the specific statistic","Concise","Grammatically clean"], modelAnswer:"Because most people simply stick with whatever option is set as the default, changing that default can dramatically shift behavior — a retirement study found enrollment jumped from 40% to 90% after switching to automatic enrollment." },
+  { task:"Revise the notes into 1-2 sentences explaining why historians now favor a gradual-decline narrative over the older sudden-collapse account of Rome's fall.", sourceNotes:"- Older accounts treated 476 CE as a single abrupt collapse.\n- Modern scholarship shows networks eroded gradually over a century.\n- Archaeological evidence shows continued urban habitation after 476 CE.\n- 476 CE is now seen as a symbolic endpoint.", rubric:["States both views","Cites the archaeological evidence","Concise","Grammatically clean"], modelAnswer:"Rather than a single abrupt collapse in 476 CE, modern scholarship shows Rome's networks eroding gradually over more than a century, with archaeological evidence of continued urban habitation supporting this gradual view over the older, more dramatic account." },
+  { task:"Revise the notes into 1-2 sentences explaining why neural machine translation was a major improvement over rule-based systems.", sourceNotes:"- Early translation relied on hand-coded grammar rules.\n- Modern neural systems learn from large bilingual datasets.\n- A 2016 comparison found neural systems cut errors by roughly 60%.\n- Neural systems require significant computing power.", rubric:["Contrasts the two approaches","Uses the specific statistic","Concise","Grammatically clean"], modelAnswer:"Unlike earlier rule-based systems that relied on hand-coded grammar, modern neural translation systems learn patterns directly from bilingual datasets — a shift that a 2016 comparison found cut translation errors by roughly 60%." },
+  { task:"Revise the notes into 1-2 sentences linking the handwashing campaign to its measured health outcome.", sourceNotes:"- A campaign raised handwashing rates from 15% to 55% of households.\n- Diarrheal disease cases dropped roughly 30% after the campaign.\n- The campaign used community health worker household visits.\n- Handwashing reduces spread of many infectious diseases.", rubric:["Links campaign to outcome","Uses specific statistics","Concise","Grammatically clean"], modelAnswer:"After a campaign using household visits from community health workers raised handwashing rates from 15% to 55%, diarrheal disease cases in the region dropped by roughly 30%, illustrating handwashing's role in reducing infectious disease." },
+  { task:"Revise the notes into 1-2 sentences explaining why sleep is now understood as an active cognitive process rather than passive rest.", sourceNotes:"- Researchers once assumed the brain was inactive during sleep.\n- Neuroimaging showed regions active during REM sleep, sometimes exceeding waking levels.\n- This activity is linked to memory consolidation.\n- Information is selectively strengthened or discarded during sleep stages.", rubric:["Contrasts old and new views","Links to memory consolidation","Concise","Grammatically clean"], modelAnswer:"Once assumed to be a period of brain inactivity, sleep is now understood as an active process, since neuroimaging shows regions active — sometimes exceeding waking levels — during REM sleep as information is selectively consolidated into memory." }
+];
+
+/* ================= Official resource assignments (real, external — zero authoring risk) ================= */
+function buildOfficialAssignment(day){
+  const domainMap = { reading:'Craft and Structure + Information and Ideas', grammar:'Standard English Conventions', rhetoric:'Expression of Ideas', mixed:'a mix of Reading and Writing domains, weighted toward your most recent misses' };
+  const mathDomains = ['Algebra','Advanced Math','Problem-Solving and Data Analysis','Geometry and Trigonometry'];
+  const mathDomain = mathDomains[seededShuffleIdx(mathDomains.length, day.date+'md')[0]];
+  return {
+    rw: `Open Khan Academy's Official SAT Practice (linked to your College Board account) and complete 15-20 adaptive questions in the <b>${domainMap[day.type]}</b> domain. Review the explanation for every miss before moving on — don't just retry.`,
+    math: `Then complete 12-15 adaptive Math questions in the <b>${mathDomain}</b> domain on Khan Academy.`
+  };
+}
+
+/* ================= Day content generation (deterministic per date — build all weeks, zero gaps) ================= */
+function getDayContent(day){
+  const date = day.date;
+  const content = { officialAssignment: buildOfficialAssignment(day) };
+  if(day.type === 'reading'){
+    content.strategyNotes = ["Cover the answer choices and predict your own answer before reading options.","Find the sentence's pivot word (however, yet, although) before answering.","For inferences, the right answer is a small, forced step from the text — not the most dramatic option."];
+    content.readingUnits = pickFromPool(READING_POOL, date+'ru', 8);
+  } else if(day.type === 'grammar'){
+    content.strategyNotes = ["Split sentences into independent clauses first — that's what boundary questions are really testing.","Cross out prepositional phrases/interrupters before deciding subject-verb agreement.","When two options both seem valid, the shorter, more concise one usually wins."];
+    content.items = pickFromPool(GRAMMAR_POOL, date+'gr', 12);
+  } else if(day.type === 'rhetoric'){
+    content.strategyNotes = ["Read the stated goal first, then scan bullets only for ones serving that exact goal.","Classify the logical relationship (contrast/continuation/cause) before picking a transition.","Plug your choice back in and check it reads as a self-contained logical unit."];
+    content.rhetItems = pickFromPool(RHET_POOL, date+'rh', 12);
+  } else if(day.type === 'mixed'){
+    content.strategyNotes = ["Triage: confident answers first, don't let one hard question eat time meant for three easy ones.","For the writing task, draft your own one-sentence logic before touching the source notes in detail.","Concision is graded directly here — shorter and precise beats longer and repetitive."];
+    content.readingUnits = pickFromPool(READING_POOL, date+'ru', 5);
+    content.grammarItems = pickFromPool(GRAMMAR_POOL, date+'gr', 8);
+    content.writingPrompt = pickFromPool(WRITING_POOL, date+'wp', 1)[0];
+  }
+  if(day.type !== 'mock'){
+    const topics = pickFromPool(MATH_TOPICS, date+'mt', 3);
+    content.mathTopics = topics;
+    content.mathItems = [];
+    topics.forEach(t=>{ content.mathItems = content.mathItems.concat(MATH_POOL[t]); });
+  }
+  return content;
+}
+
+/* ================= Rendering: Dashboard + Calendar ================= */
+function renderDashboard(){
+  const activedays = CURRICULUM.filter(d=>d.type!=='rest');
+  const attemptDates = lsAllAttemptDates();
+  let latestRwSum=0, latestRwN=0, latestMathSum=0, latestMathN=0;
+  attemptDates.forEach(date=>{
+    const arr = lsGetAttempts(date);
+    if(arr.length){ const last = arr[arr.length-1];
+      if(last.rwTotal){ latestRwSum += last.rwScore/last.rwTotal; latestRwN++; }
+      if(last.mathTotal){ latestMathSum += last.mathScore/last.mathTotal; latestMathN++; }
+    }
+  });
+  const rwAcc = latestRwN ? Math.round((latestRwSum/latestRwN)*100) : 0;
+  const mathAcc = latestMathN ? Math.round((latestMathSum/latestMathN)*100) : 0;
+  const fullTests = lsGetFullTests();
+  let streak = 0; let d = new Date();
+  for(let i=0;i<400;i++){ const iso = toISO(d); const day = byDate[iso];
+    if(day && day.type!=='rest'){ if(lsGetAttempts(iso).length || fullTests.some(f=>f.date===iso)){ streak++; } else break; }
+    d.setDate(d.getDate()-1);
+  }
+  document.getElementById('dashStrip').innerHTML = `
+    <div class="dash-cell"><div class="v mono">${attemptDates.length}/${activedays.length}</div><div class="k">Days Practiced</div></div>
+    <div class="dash-cell"><div class="v mono">${rwAcc}%</div><div class="k">R&amp;W Accuracy</div></div>
+    <div class="dash-cell"><div class="v mono">${mathAcc}%</div><div class="k">Math Accuracy</div></div>
+    <div class="dash-cell"><div class="v mono">${fullTests.length}</div><div class="k">Full Tests Logged</div></div>
+    <div class="dash-cell"><div class="v mono">${streak}</div><div class="k">Day Streak</div></div>
+  `;
+}
+
+function renderCalendar(){
+  const wrap = document.getElementById('calWrap');
+  const months = {};
+  CURRICULUM.forEach(d=>{ const key = d.date.slice(0,7); if(!months[key]) months[key] = []; months[key].push(d); });
+  let html = `<div class="day-budget">
+    <span><b>~75-90 min</b> — original practice (Reading/Grammar/Rhetoric/Mixed)</span>
+    <span><b>~40 min</b> — Math drill</span>
+    <span><b>~30-40 min</b> — Khan Academy official adaptive practice</span>
+    <span><b>~15 min</b> — real-world reading + review</span>
+  </div>`;
+  const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  Object.keys(months).forEach(mk=>{
+    const [y,m] = mk.split('-').map(Number); const arr = months[mk];
+    const activeCount = arr.filter(d=>d.type!=='rest').length;
+    html += `<div class="month-block"><div class="month-title">${monthNames[m-1]} ${y} <span class="count">${activeCount} sessions</span></div>`;
+    html += `<div class="week-row">${['S','M','T','W','T','F','S'].map(x=>`<div class="dow">${x}</div>`).join('')}</div>`;
+    const firstDow = arr[0].dow;
+    let cells = new Array(firstDow).fill(null).concat(arr);
+    for(let i=0;i<cells.length;i+=7){
+      const row = cells.slice(i,i+7);
+      html += `<div class="week-row">`;
+      row.forEach(d=>{
+        if(!d){ html += `<div></div>`; return; }
+        if(d.type==='rest'){ html += `<div class="day-cell rest"><div class="dnum mono">${fromISO(d.date).getDate()}</div><div class="dtype">Rest</div></div>`; return; }
+        const isToday = d.date === todayISO();
+        const attempts = lsGetAttempts(d.date);
+        let badge = '';
+        if(attempts.length){ badge = `<div class="badge done">${attempts.length}\u00d7</div>`; }
+        html += `<div class="day-cell${isToday?' today':''}" data-date="${d.date}" onclick="openDay('${d.date}')">
+          ${badge}
+          <div class="dnum mono">${fromISO(d.date).getDate()}</div>
+          <div class="dtype">${DAY_TYPES[d.type].icon} \u00b7 ${DAY_TYPES[d.type].label.split(' ')[0]}</div>
+          <div class="mchip">${d.type==='mock' ? 'Full Test' : '+ Math'}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    }
+    html += `</div>`;
+  });
+  html += `<div class="legend">
+    ${Object.entries(DAY_TYPES).map(([k,v])=>`<div class="legend-item"><span class="legend-dot${k==='mock'?' test':''}"></span>${v.icon} — ${v.label}</div>`).join('')}
+  </div>`;
+  wrap.innerHTML = html;
+}
+
+/* ================= Rendering: Day view ================= */
+function openDay(date){
+  const day = byDate[date];
+  showView('day');
+  document.getElementById('dayTitle').textContent = new Date(fromISO(date)).toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric'});
+  document.getElementById('dayTypeLbl').textContent = `${DAY_TYPES[day.type].label} \u00b7 Week ${day.week} \u00b7 ${difficultyForWeek(day.week)}`;
+  if(day.type === 'mock'){ renderFullTestDay(day); return; }
+  const content = getDayContent(day);
+  renderDayBody(day, content);
+}
+
+function showView(which){
+  document.getElementById('view-calendar').style.display = which==='calendar' ? 'block':'none';
+  document.getElementById('view-day').style.display = which==='day' ? 'block':'none';
+  document.getElementById('view-playbook').style.display = which==='playbook' ? 'block':'none';
+  document.getElementById('view-progress').style.display = which==='progress' ? 'block':'none';
+  document.getElementById('tab-ledger').classList.toggle('active', which==='calendar' || which==='day');
+  document.getElementById('tab-playbook').classList.toggle('active', which==='playbook');
+  document.getElementById('tab-progress').classList.toggle('active', which==='progress');
+}
+function showCalendar(){ showView('calendar'); renderDashboard(); renderCalendar(); }
+function showPlaybook(){ showView('playbook'); renderPlaybook(); }
+function showProgress(){ showView('progress'); renderProgress(); }
+
+function renderUnit(u, idx, prefix){
+  return `<div class="unit"><div class="passage-card"><div class="passage-title">${u.passageTitle||''}</div><div class="passage-text">${u.passageText}</div><div class="passage-meta">${(u.passageText||'').trim().split(/\s+/).length} words</div></div>
+    <div class="qcard" data-qidx="${idx}" data-prefix="${prefix}"><div class="skill-tag">${u.skill||''}</div><div class="stem">${idx+1}. ${u.stem}</div>
+      ${u.options.map((o,oi)=>`<label class="opt" data-oi="${oi}"><input type="radio" name="${prefix}-${idx}" value="${oi}"><span>${String.fromCharCode(65+oi)}. ${o}</span></label>`).join('')}
+      <div class="explain">${u.explanation||''}</div></div></div>`;
+}
+function renderStandaloneQ(q, idx, prefix, isMath){
+  return `<div class="qcard standalone${isMath?' mathcard':''}" data-qidx="${idx}" data-prefix="${prefix}"><div class="skill-tag">${q.skill||''}</div><div class="stem">${idx+1}. ${q.stem || q.sentence || q.question}</div>
+    ${q.options.map((o,oi)=>`<label class="opt" data-oi="${oi}"><input type="radio" name="${prefix}-${idx}" value="${oi}"><span>${String.fromCharCode(65+oi)}. ${o}</span></label>`).join('')}
+    <div class="explain">${q.explanation || q.rule || ''}</div></div>`;
+}
+
+function renderDayBody(day, content){
+  const src = pickExternalSource(day.date);
+  let html = '';
+  if(content.strategyNotes){ html += `<div class="coach-box"><div class="cb-title">\u25b8 Coach's Briefing — Today's Technique</div><ul>${content.strategyNotes.map(s=>`<li>${s}</li>`).join('')}</ul></div>`; }
+  html += `<div class="reading-link"><span class="rl-lbl">Also today</span><span>Read something real for 15 min from <a href="${src.url}" target="_blank" rel="noopener">${src.name}</a>.</span></div>`;
+
+  const rwBlocks = []; const mathBlocks = [];
+
+  if(content.readingUnits){
+    html += `<div class="section-label"><span>Reading — Independent Passage + Question Units</span><span class="time-tag">${content.readingUnits.length*8}-${content.readingUnits.length*10} min</span></div>`;
+    content.readingUnits.forEach((u,i)=>{ html += renderUnit(u, i, 'ru'); rwBlocks.push({prefix:'ru', idx:i, correctIndex:u.correctIndex}); });
+  }
+  if(content.items){
+    html += `<div class="section-label">Standard English Conventions <span class="time-tag">${content.items.length*3}-${content.items.length*4} min</span></div>`;
+    content.items.forEach((q,i)=>{ html += renderStandaloneQ(q, i, 'gram'); rwBlocks.push({prefix:'gram', idx:i, correctIndex:q.correctIndex}); });
+  }
+  if(content.grammarItems){
+    html += `<div class="section-label">Standard English Conventions <span class="time-tag">${content.grammarItems.length*3}-${content.grammarItems.length*4} min</span></div>`;
+    content.grammarItems.forEach((q,i)=>{ html += renderStandaloneQ(q, i, 'gram'); rwBlocks.push({prefix:'gram', idx:i, correctIndex:q.correctIndex}); });
+  }
+  if(content.rhetItems){
+    html += `<div class="section-label">Expression of Ideas <span class="time-tag">${content.rhetItems.length*3}-${content.rhetItems.length*4} min</span></div>`;
+    content.rhetItems.forEach((q,i)=>{
+      html += `<div class="qcard standalone" data-qidx="${i}" data-prefix="rhet"><div class="skill-tag">${q.skill||''}</div><div class="rhet-context">${q.context}</div><div class="stem">${i+1}. ${q.question}</div>
+        ${q.options.map((o,oi)=>`<label class="opt" data-oi="${oi}"><input type="radio" name="rhet-${i}" value="${oi}"><span>${String.fromCharCode(65+oi)}. ${o}</span></label>`).join('')}
+        <div class="explain">${q.explanation||''}</div></div>`;
+      rwBlocks.push({prefix:'rhet', idx:i, correctIndex:q.correctIndex});
+    });
+  }
+  if(content.writingPrompt){
+    const wp = content.writingPrompt;
+    html += `<div class="section-label">Writing &amp; Editing Task <span class="time-tag">15-20 min</span></div>
+    <div class="write-box"><div class="task">${wp.task}</div>
+      ${wp.sourceNotes ? `<div class="rhet-context">${wp.sourceNotes}</div>` : ''}
+      <div class="rubric">Rubric: ${(wp.rubric||[]).join(' \u00b7 ')}</div>
+      <textarea id="writeArea" placeholder="Write your response here...">${(lsGetWriting(day.date)||{}).text||''}</textarea>
+      <div style="margin-top:12px; display:flex; gap:10px;"><button class="btn" id="saveWriteBtn">Save Response</button><button class="btn ghost" id="modelBtn">Show Model Answer + Self-Check</button></div>
+      <div class="model-block" id="modelBlock"><div class="mb-title">Self-Check Against the Rubric</div><ul>${wp.rubric.map(r=>`<li>${r}</li>`).join('')}</ul><div class="model-answer">Model answer: "${wp.modelAnswer}"</div></div>
+    </div>`;
+  }
+  if(content.mathItems){
+    html += `<div class="section-label math"><span>Math Drill — ${content.mathTopics.join(' + ')}</span><span class="time-tag">~40 min</span></div>`;
+    content.mathItems.forEach((q,i)=>{ html += renderStandaloneQ(q, i, 'math', true); mathBlocks.push({prefix:'math', idx:i, correctIndex:q.correctIndex}); });
+  }
+  if(content.officialAssignment){
+    html += `<div class="section-label official"><span>Official Practice — Khan Academy</span><span class="time-tag">~30-40 min</span></div>
+    <div class="official-box">${content.officialAssignment.rw}<br><br>${content.officialAssignment.math}<br><br>
+    \u2192 <a href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener">Open Khan Academy's Official Digital SAT Prep</a> (link your College Board account once, if you haven't already).<br><br>
+    <b>Why this matters:</b> Khan Academy's Official SAT Practice is built directly with College Board and adapts to your actual level — it's the single best source of additional volume beyond what's built into this Ledger.</div>`;
+  }
+
+  html += `<div class="grade-footer"><button class="btn redpen" id="gradeBtn">Grade Original Practice</button><div id="scoreDisplay"></div></div>
+  <div class="attempt-hist" id="attemptHist"></div>`;
+
+  document.getElementById('dayBody').innerHTML = html;
+  renderAttemptHistory(day.date);
+  document.getElementById('gradeBtn').onclick = () => gradeSessionFromUI(day, rwBlocks, mathBlocks);
+  const saveBtn = document.getElementById('saveWriteBtn');
+  if(saveBtn){ saveBtn.onclick = () => { const t = document.getElementById('writeArea').value; lsSetWriting(day.date, t); saveBtn.textContent = 'Saved \u2713'; setTimeout(()=>saveBtn.textContent='Save Response', 1500); }; }
+  const modelBtn = document.getElementById('modelBtn');
+  if(modelBtn){ modelBtn.onclick = () => { document.getElementById('modelBlock').style.display = 'block'; }; }
+}
+
+function renderFullTestDay(day){
+  const body = document.getElementById('dayBody');
+  const isTestDate = TEST_DATES[day.date];
+  const priorLog = lsGetFullTests().filter(f=>f.date===day.date);
+  let html = `<div class="coach-box"><div class="cb-title">\u25b8 Coach's Briefing — Full-Length Test Execution</div><ul>
+    <li>Budget ~60-75 sec/reading question, ~20-30 sec/grammar-transition item on R&amp;W; if something isn't clicking in ~45 sec, flag it and move on.</li>
+    <li>First pass on confident answers, second pass on flagged items, last 2-3 min purely for review — never leave anything blank.</li>
+    <li>Real conditions: no pausing, no phone, same focused environment you'd actually test in.</li>
+  </ul></div>`;
+  html += `<div class="official-box"><b>Today's assignment:</b> take one full, timed official practice test — Reading &amp; Writing + Math, ~2 hours 14 minutes total, under real conditions. This single activity is worth more than any amount of drilled practice questions at this stage, because it's the actual test format, actual difficulty calibration, and actual scoring model.</div>
+  <div class="official-box">
+    <b>Where to take it:</b><br>
+    \u2022 <a href="https://bluebook.collegeboard.org/" target="_blank" rel="noopener">Download / open Bluebook</a> — College Board's official testing app. Sign in, go to "Practice and Prepare," choose "Full-Length Practice."<br>
+    \u2022 <a href="https://satsuite.collegeboard.org/practice/practice-tests/bluebook" target="_blank" rel="noopener">How full-length Bluebook practice tests work</a> — scoring, review, and how results feed into Khan Academy.<br>
+    \u2022 <a href="https://satsuite.collegeboard.org/practice" target="_blank" rel="noopener">College Board Practice &amp; Preparation hub</a> — the central page for everything official (Bluebook, Question Bank, Khan Academy links).<br>
+    \u2022 <a href="https://www.khanacademy.org/digital-sat" target="_blank" rel="noopener">Khan Academy — Official Digital SAT Prep</a> — link your College Board account here first; this is also where tailored practice appears after each Bluebook test.<br>
+    \u2022 <a href="https://satsuite.collegeboard.org/practice/practice-tests/paper" target="_blank" rel="noopener">Paper practice tests (backup)</a> — if Bluebook isn't available on a given day, printable official tests with scoring guides.
+  </div>`;
+  if(isTestDate){ html += `<div class="official-box" style="border-color:var(--redpen); border-left-color:var(--redpen);"><b>${isTestDate}:</b> if this is your real registered test day, this page is just for reference — go take the actual SAT, not a practice test.</div>`; }
+  html += `<div class="section-label">Log Your Official Practice Test Score</div>
+  <div class="fulltest-form">
+    <label>R&amp;W Score<input type="number" id="ftRw" min="200" max="800" placeholder="e.g. 680"></label>
+    <label>Math Score<input type="number" id="ftMath" min="200" max="800" placeholder="e.g. 750"></label>
+    <button class="btn purplebtn" id="logFtBtn">Log This Test</button>
+  </div>
+  <div id="ftHist" style="margin-top:16px;"></div>`;
+  body.innerHTML = html;
+  document.getElementById('logFtBtn').onclick = () => {
+    const rw = parseInt(document.getElementById('ftRw').value);
+    const math = parseInt(document.getElementById('ftMath').value);
+    if(!rw || !math || rw<200 || rw>800 || math<200 || math>800){ alert('Enter both scores between 200 and 800.'); return; }
+    lsAddFullTest({ date: day.date, rw, math, composite: rw+math, timestamp: new Date().toISOString() });
+    renderFtHist(day.date);
+    document.getElementById('ftRw').value=''; document.getElementById('ftMath').value='';
+  };
+  renderFtHist(day.date);
+}
+function renderFtHist(date){
+  const el = document.getElementById('ftHist');
+  const entries = lsGetFullTests().filter(f=>f.date===date);
+  if(!entries.length){ el.innerHTML = ''; return; }
+  el.innerHTML = '<div class="attempt-hist">Logged: ' + entries.map(e=>`${e.composite} (R&amp;W ${e.rw} / Math ${e.math})`).join(' \u2014 ') + '</div>';
+}
+
+function markBlock(b){
+  const card = document.querySelector(`.qcard[data-prefix="${b.prefix}"][data-qidx="${b.idx}"]`);
+  if(!card) return false;
+  const selected = card.querySelector('input:checked');
+  const opts = card.querySelectorAll('.opt');
+  const explain = card.querySelector('.explain');
+  explain.style.display = 'block';
+  opts.forEach((o,oi)=>{ if(oi === b.correctIndex) o.classList.add('correct'); if(selected && parseInt(selected.value) === oi && oi !== b.correctIndex) o.classList.add('incorrect'); });
+  return !!(selected && parseInt(selected.value) === b.correctIndex);
+}
+function gradeSessionFromUI(day, rwBlocks, mathBlocks){
+  let rwCorrect = 0, mathCorrect = 0;
+  rwBlocks.forEach(b => { if(markBlock(b)) rwCorrect++; });
+  mathBlocks.forEach(b => { if(markBlock(b)) mathCorrect++; });
+  document.getElementById('scoreDisplay').innerHTML = (rwBlocks.length ? `<span class="score-stamp">R&amp;W ${rwCorrect}/${rwBlocks.length}</span>` : '') + (mathBlocks.length ? `<span class="score-stamp math">Math ${mathCorrect}/${mathBlocks.length}</span>` : '');
+  document.getElementById('gradeBtn').textContent = 'Grade Again (New Attempt)';
+  lsAddAttempt(day.date, { timestamp: new Date().toISOString(), rwScore: rwCorrect, rwTotal: rwBlocks.length, mathScore: mathCorrect, mathTotal: mathBlocks.length });
+  renderAttemptHistory(day.date);
+}
+function renderAttemptHistory(date){
+  const arr = lsGetAttempts(date); const el = document.getElementById('attemptHist'); if(!el) return;
+  if(!arr.length){ el.innerHTML = ''; return; }
+  el.innerHTML = 'Attempt history: ' + arr.map((a,i)=>{ const t = new Date(a.timestamp); const rw = a.rwTotal ? `R&W ${a.rwScore}/${a.rwTotal}` : ''; const mt = a.mathTotal ? `Math ${a.mathScore}/${a.mathTotal}` : ''; return `#${i+1} (${t.toLocaleDateString()}): ${[rw,mt].filter(Boolean).join(', ')}`; }).join(' \u2014 ');
+}
+
+/* ================= Progress tab ================= */
+function renderProgress(){
+  const wrap = document.getElementById('progWrap');
+  const dates = lsAllAttemptDates().sort();
+  let totalAttempts = 0, rwSum=0, rwN=0, mathSum=0, mathN=0;
+  const rows = [];
+  dates.forEach(date=>{ const day = byDate[date]; if(!day) return; const arr = lsGetAttempts(date);
+    arr.forEach((a,i)=>{ totalAttempts++; if(a.rwTotal){ rwSum += a.rwScore/a.rwTotal; rwN++; } if(a.mathTotal){ mathSum += a.mathScore/a.mathTotal; mathN++; }
+      rows.push({ date, type: DAY_TYPES[day.type]?DAY_TYPES[day.type].icon:'?', attemptNum:i+1, rw: a.rwTotal?`${a.rwScore}/${a.rwTotal}`:'—', math: a.mathTotal?`${a.mathScore}/${a.mathTotal}`:'—', when:new Date(a.timestamp) }); });
+  });
+  rows.sort((a,b)=> b.when - a.when);
+  const fullTests = lsGetFullTests().slice().sort((a,b)=> new Date(b.timestamp)-new Date(a.timestamp));
+
+  let html = `<div class="prog-intro">Every graded attempt and every logged full-length practice test, saved in this browser. Retake any day as many times as you want — nothing overwrites.</div>`;
+  html += `<div class="io-row"><button class="btn" onclick="exportProgress()">Export Progress (.json)</button>
+    <label class="btn ghost" style="cursor:pointer;">Import Progress<input type="file" accept="application/json" style="display:none" onchange="if(this.files[0]) importProgress(this.files[0])"></label></div>`;
+  html += `<div class="prog-stats">
+    <div class="prog-stat"><div class="v mono">${totalAttempts}</div><div class="k">Total Attempts</div></div>
+    <div class="prog-stat"><div class="v mono">${dates.length}</div><div class="k">Unique Days Practiced</div></div>
+    <div class="prog-stat"><div class="v mono">${rwN?Math.round((rwSum/rwN)*100):0}%</div><div class="k">Avg R&amp;W Accuracy</div></div>
+    <div class="prog-stat"><div class="v mono">${mathN?Math.round((mathSum/mathN)*100):0}%</div><div class="k">Avg Math Accuracy</div></div>
+  </div>`;
+
+  html += `<div class="prog-subtitle">Official Full-Length Practice Tests</div>`;
+  if(!fullTests.length){ html += `<div class="empty-hist">No full tests logged yet. On a Saturday "Full-Length Practice Test" day, take a real Bluebook test and log the score here — this is the single best predictor of where he actually stands.</div>`; }
+  else {
+    html += `<table class="hist"><thead><tr><th>Date</th><th>R&amp;W</th><th>Math</th><th>Composite</th><th>Logged</th></tr></thead><tbody>`;
+    fullTests.forEach(f=>{ html += `<tr><td class="mono">${f.date}</td><td class="mono">${f.rw}</td><td class="mono">${f.math}</td><td class="mono" style="font-weight:700;">${f.composite}</td><td>${new Date(f.timestamp).toLocaleDateString()}</td></tr>`; });
+    html += `</tbody></table>`;
+  }
+
+  html += `<div class="prog-subtitle">Daily Drill Attempts</div>`;
+  if(!rows.length){ html += `<div class="empty-hist">No daily attempts recorded yet.</div>`; }
+  else {
+    html += `<table class="hist"><thead><tr><th>Date</th><th>Type</th><th>Attempt</th><th>R&amp;W</th><th>Math</th><th>When</th></tr></thead><tbody>`;
+    rows.forEach(r=>{ html += `<tr><td class="mono">${r.date}</td><td>${r.type}</td><td>#${r.attemptNum}</td><td class="mono">${r.rw}</td><td class="mono">${r.math}</td><td>${r.when.toLocaleString()}</td></tr>`; });
+    html += `</tbody></table>`;
+  }
+  wrap.innerHTML = html;
+}
+
+/* ================= Strategy Playbook ================= */
+const PLAYBOOK = [
+  { id:'words-context', title:'Craft & Structure — Words in Context', summary:'Vocabulary questions are really logic questions wearing a costume.', method:["Cover the options and predict your own word from context alone.","Find the sentence's pivot word (however, despite, yet, although).","Match connotation (positive/negative/neutral) to eliminate choices first.","Plug the final two options in and read for natural, precise writing."], traps:["The 'almost-synonym' trap.","Matching passage topic instead of the blank's specific logical function."], example:"'___ by later researchers' after a sentence praising a theory — watch for the pivot; 'questioned' and 'confirmed' will both be options." },
+  { id:'structure-purpose', title:'Craft & Structure — Text Structure & Purpose', summary:'These ask what a sentence is doing, not just what it says.', method:["Label each sentence's job: claim, evidence, contrast, example, conclusion.","Answer 'why does the author include X' in your own words first.","Watch for true-but-wrong-function distractors."], traps:["Choosing an answer accurate about content but wrong about function."], example:"'The author mentions the study primarily to...' — the answer is about function, not content." },
+  { id:'central-evidence', title:'Information & Ideas — Central Ideas, Command of Evidence, Inferences', summary:'The three highest-value skills — and the most coachable.', method:["Central Ideas: state the point in one sentence before reading options.","Command of Evidence: read the stem first, then hunt for the specific supporting line.","Inferences: a small forced step from stated facts, never a leap."], traps:["Overreach on inferences.","Evidence that's topically related but doesn't support the specific claim asked about."], example:"'Range contracted after 1980' supports 'faced a changed environment' — NOT 'went extinct.'" },
+  { id:'conventions', title:'Standard English Conventions', summary:'The most mechanical, most trainable section.', method:["Boundaries: split into independent clauses first.","Subject-verb: cross out interrupters before deciding.","Pronoun/antecedent: find exactly what it refers to.","Modifier placement: check the opening phrase describes the very next noun.","Tiebreaker: shorter, more concise option."], traps:["Trusting your ear alone on splices.","Longer options that aren't actually more correct."], example:"'The committee, along with its advisors, ___ meeting weekly' — singular 'is,' since 'committee' is the subject." },
+  { id:'expression', title:'Expression of Ideas — Rhetorical Synthesis & Transitions', summary:'Think like an editor, not just a reader.', method:["Read the stated GOAL first, then scan bullets for that exact goal.","Classify the logical relationship before picking a transition.","Plug the transition in and check it's a self-contained logical unit."], traps:["Picking the most interesting bullet instead of the one matching the goal.","Confusing 'however' with 'although.'"], example:"Goal 'highlight a similarity' — a bullet about a difference is wrong no matter how well it reads." },
+  { id:'pacing', title:'Pacing, Triage & Test-Day Execution', summary:'At the elite level, the gap is often execution, not knowledge.', method:["~54 R&W questions in two 32-min modules — under 40 sec/question average.","Flag anything not clicking within ~45 sec and move on.","First pass confident answers, second pass flags, last minutes for review.","Simulate real conditions on mock days."], traps:["3+ minutes on one hard question, costing three easy ones later."], example:"95% accurate but only 40/54 finished scores far below 85% accurate finishing all 54." },
+  { id:'math800', title:'Math — Locking In a Real 800', summary:'At the top, the gap is precision and traps, not content.', method:["Read the question twice: what's given, then specifically what's ASKED.","Use Desmos aggressively, even on algebra-looking problems.","Backsolve from answer choices on complex word problems.","Redraw geometry figures if not to scale; check units.","5-second sanity check on scale and sign after solving."], traps:["Sign errors distributing/squaring negatives.","Answering the intermediate value instead of the final quantity.","Missing implicit domain restrictions (e.g., length can't be negative)."], example:"x=3 or x=-5 for a physical length — discard the extraneous -5." }
+];
+function renderPlaybook(){
+  const wrap = document.getElementById('pbWrap');
+  let html = `<div class="pb-intro">A working reference, not a one-time read. Come back any time to review the full method behind a skill.</div>`;
+  PLAYBOOK.forEach(sec=>{
+    html += `<div class="pb-section" id="pb-${sec.id}"><div class="pb-head" onclick="togglePb('${sec.id}')"><div><div class="pbt">${sec.title}</div><div class="pbs">${sec.summary}</div></div><div class="chevron">\u2304</div></div>
+      <div class="pb-body"><div class="pb-block-title">Method</div><ol>${sec.method.map(m=>`<li>${m}</li>`).join('')}</ol><div class="pb-block-title trap">Common Traps</div><ul>${sec.traps.map(t=>`<li>${t}</li>`).join('')}</ul><div class="pb-example"><b>Example:</b> ${sec.example}</div></div></div>`;
+  });
+  wrap.innerHTML = html;
+}
+function togglePb(id){ document.getElementById('pb-'+id).classList.toggle('open'); }
+
+/* ================= Init ================= */
+renderDashboard(); renderCalendar();
+</script>
+</body>
+</html>
